@@ -273,7 +273,7 @@ Every platform needs the same few things:
 
 - **Rust through [rustup](https://rustup.rs)**, then `dev/setup.sh` from the repository root. `rust-toolchain.toml`
   asks for stable with rustfmt, clippy, **llvm-tools** (the `llvm-objdump`, `llvm-nm` and `llvm-objcopy` that
-  `dev/check.sh`'s overlay and board-RAM checks run from `~/.rustup/toolchains/*/lib/rustlib/*/bin`) and the
+  `dev/check.sh`'s overlay and board-RAM checks run from the toolchain in use) and the
   RP2350 target `thumbv8m.main-none-eabihf`. If `dev/check.sh` still can't find `llvm-objdump`, run
   `rustup component add llvm-tools`.
 - **A C toolchain's linker** for the PC crates: gcc or clang (Linux), the Xcode command-line tools (macOS), the MSVC

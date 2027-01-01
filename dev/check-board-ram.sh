@@ -18,7 +18,7 @@ set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$REPO_DIR"
 elf="${1:-firmware/target/$FW_TARGET/release/pico2plus-synth-firmware}"
-bin="$(ls -d "$HOME"/.rustup/toolchains/*/lib/rustlib/*/bin | head -1)"
+bin="$(echo "$(rustc --print sysroot)"/lib/rustlib/*/bin)"      # the llvm tools of the toolchain in use
 [ -f "$elf" ] || { echo "FAIL: no $elf (build the firmware first)"; exit 1; }
 python3 - "$bin" "$elf" <<'EOF'
 import re, sys, subprocess
