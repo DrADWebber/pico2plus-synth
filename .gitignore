@@ -1,0 +1,11 @@
+/target/
+/firmware/target/
+/out/
+*.wav
+*.syx
+!/tests/data/**
+# Working notes, not part of the release
+/memory/
+# The --sounds build's third-party inputs (TimGM6mb.sf2, the kit sets): never committed. Layout: README, SPEC §16.14
+/builtin/*
+!/builtin/.gitignore

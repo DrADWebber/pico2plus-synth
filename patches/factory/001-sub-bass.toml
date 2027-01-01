@@ -1,0 +1,21 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Sub Bass"
+engine = "sub"
+"voice.mode" = "mono"
+"glide.mode" = "legato"
+"glide.time" = 0.05
+"osc1.shape" = "saw"
+"osc2.shape" = "pulse"
+"osc2.level" = 0.5
+"osc2.octave" = -1
+"sub.level" = 0.6
+"filter.cutoff" = 220.0
+"filter.resonance" = 0.3
+"filter.env_amount" = 3.0
+"filter.keytrack" = 0.5
+"env2.attack" = 0.002
+"env2.decay" = 0.25
+"env2.sustain" = 0.1
+"env1.attack" = 0.002
+"env1.release" = 0.08

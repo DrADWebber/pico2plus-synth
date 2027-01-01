@@ -1,0 +1,82 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Adafruit Fruit Jam (HARDWARE.md). SPEC §15.2; checked by `synth-host board fruitjam`.
+# The [[pin]] claims (an array of tables; written inline to keep the file short).
+pin = [
+    { gpio = 0, function = "button.1" },
+    { gpio = 1, function = "usb_host.dp" },
+    { gpio = 2, function = "usb_host.dm" },
+    { gpio = 3, function = "wifi.busy" },
+    { gpio = 4, function = "button.2" },
+    { gpio = 5, function = "button.3" },
+    { gpio = 8, function = "wifi.tx" },
+    { gpio = 9, function = "wifi.rx" },
+    { gpio = 11, function = "usb_host.power" },
+    { gpio = 12, function = "dvi.0" },
+    { gpio = 13, function = "dvi.1" },
+    { gpio = 14, function = "dvi.2" },
+    { gpio = 15, function = "dvi.3" },
+    { gpio = 16, function = "dvi.4" },
+    { gpio = 17, function = "dvi.5" },
+    { gpio = 18, function = "dvi.6" },
+    { gpio = 19, function = "dvi.7" },
+    { gpio = 20, function = "i2c0.sda" },
+    { gpio = 21, function = "i2c0.scl" },
+    { gpio = 22, function = "codec.reset", shared = "reset" },
+    { gpio = 22, function = "wifi.reset", shared = "reset" },
+    { gpio = 23, function = "codec.irq", shared = "irq" },
+    { gpio = 23, function = "wifi.irq", shared = "irq" },
+    { gpio = 24, function = "i2s.data" },
+    { gpio = 25, function = "i2s.mclk" },
+    { gpio = 26, function = "i2s.bclk" },
+    { gpio = 27, function = "i2s.lrclk" },
+    { gpio = 28, function = "wifi.miso" },
+    { gpio = 29, function = "led.red" },
+    { gpio = 30, function = "wifi.sck" },
+    { gpio = 31, function = "wifi.mosi" },
+    { gpio = 32, function = "neopixel" },
+    { gpio = 33, function = "sd.detect" },
+    { gpio = 34, function = "sd.clk" },
+    { gpio = 35, function = "sd.cmd" },
+    { gpio = 36, function = "sd.dat0" },
+    { gpio = 37, function = "sd.dat1" },
+    { gpio = 38, function = "sd.dat2" },
+    { gpio = 39, function = "sd.dat3" },
+    { gpio = 46, function = "wifi.cs" },
+    { gpio = 47, function = "psram.cs" },
+]
+
+[board]
+chip = "rp2350b"
+flash_mb = 16
+psram_mb = 8
+
+[audio]
+driver = "tlv320dac3100"
+pins = ["i2s.data", "i2s.bclk", "i2s.lrclk", "i2c0.sda", "i2c0.scl", "codec.reset"]
+
+[display]
+driver = "dvi-hstx"
+pins = ["dvi.0", "dvi.1", "dvi.2", "dvi.3", "dvi.4", "dvi.5", "dvi.6", "dvi.7"]
+cols = 80
+rows = 30
+
+[input]
+buttons = ["button.1", "button.2", "button.3"]
+usb_host = true
+
+[[indicator]]
+driver = "neopixel"
+pins = ["neopixel"]
+
+[[indicator]]
+driver = "led"
+pins = ["led.red"]
+
+[storage]
+driver = "sd-4bit"
+pins = ["sd.clk", "sd.cmd", "sd.dat0", "sd.dat1", "sd.dat2", "sd.dat3"]
+
+[network]
+driver = "airlift"
+pins = ["wifi.sck", "wifi.mosi", "wifi.miso", "wifi.cs", "wifi.busy", "wifi.reset"]

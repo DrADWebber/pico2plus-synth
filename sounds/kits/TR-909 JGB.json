@@ -1,0 +1,19 @@
+{
+  "name": "TR-909 JGB",
+  "source": "",
+  "folder": "TR-909 JGB",
+  "roles": {
+    "kick": "Kick 01.wav",
+    "kick2": "Kick 02.wav",
+    "snare": "Snare 01.wav",
+    "snare2": "Snare 02.wav",
+    "rim": "Rim 01.wav",
+    "clap": "Clap 01.wav",
+    "hat_c": "Hat Closed 01.wav",
+    "hat_o": "Hat Open 01.wav",
+    "ride": "Ride 01.wav",
+    "tom_lo": "Tom L 01.wav",
+    "tom_mid": "Tom M 01.wav",
+    "tom_hi": "Tom H 01.wav"
+  }
+}

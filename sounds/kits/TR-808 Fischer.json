@@ -1,0 +1,25 @@
+{
+  "name": "TR-808 Fischer",
+  "source": "",
+  "folder": "TR-808 Fischer",
+  "roles": {
+    "kick": "Kick/BD0075.WAV",
+    "kick2": "Kick/BD0010.WAV",
+    "snare": "Snare/SD0000.WAV",
+    "snare2": "Snare/SD0010.WAV",
+    "rim": "Rimshot/RS.WAV",
+    "clap": "Clap/CP.WAV",
+    "hat_c": "Closed Hat/CH.WAV",
+    "hat_o": "Open Hat/OH00.WAV",
+    "crash": "Cymbal/CY0000.WAV",
+    "tom_lo": "Low Tom/LT00.WAV",
+    "tom_mid": "Mid Tom/MT00.WAV",
+    "tom_hi": "High Tom/HT00.WAV",
+    "conga_hi": "High Conga/HC00.WAV",
+    "conga_lo": "Low Conga/LC00.WAV",
+    "cowbell": "Cowbell/CB.WAV",
+    "clave": "Claves/CL.WAV",
+    "shaker": "Shaker/MA.WAV",
+    "perc": "Mid Conga/MC00.WAV"
+  }
+}

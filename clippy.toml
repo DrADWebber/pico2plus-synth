@@ -1,0 +1,10 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# libm's exp2f, sinf, cosf and tanf compute in f64, which the Cortex-M33 emulates in software (thousands of cycles
+# per call). Use the f32 versions in synth_core::dsp::fastmath instead (DECISIONS D-4, AGENTS.md traps).
+disallowed-methods = [
+    { path = "libm::exp2f", reason = "computes in f64 (slow on the M33): use dsp::fastmath::exp2" },
+    { path = "libm::sinf", reason = "computes in f64 (slow on the M33): use dsp::fastmath::sin_cycles" },
+    { path = "libm::cosf", reason = "computes in f64 (slow on the M33): use dsp::fastmath::cos_cycles" },
+    { path = "libm::tanf", reason = "computes in f64 (slow on the M33): use dsp::fastmath::tan_pi_approx" },
+]

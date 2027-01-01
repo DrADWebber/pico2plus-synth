@@ -1,0 +1,21 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "FM Pad"
+engine = "fm"
+"fm.algorithm" = "6"
+"fm.op1.attack" = 0.6
+"fm.op1.level" = 0.7
+"fm.op2.attack" = 0.8
+"fm.op2.ratio" = 2.0
+"fm.op2.fine" = 7.0
+"fm.op2.level" = 0.6
+"fm.op3.ratio" = 1.0
+"fm.op3.level" = 0.2
+"fm.op3.attack" = 1.5
+"matrix.1.source" = "lfo2"
+"matrix.1.dest" = "fm.index"
+"matrix.1.amount" = 0.1
+"lfo2.rate" = 0.2
+"env1.attack" = 0.5
+"env1.sustain" = 1.0
+"env1.release" = 1.5

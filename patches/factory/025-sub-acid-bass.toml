@@ -1,0 +1,18 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Acid Bass"
+engine = "sub"
+"voice.mode" = "legato"
+"glide.mode" = "legato"
+"glide.time" = 0.06
+"osc1.shape" = "saw"
+"filter.cutoff" = 180.0
+"filter.resonance" = 0.85
+"filter.env_amount" = 4.5
+"filter.drive" = 0.5
+"env2.attack" = 0.001
+"env2.decay" = 0.18
+"env2.sustain" = 0.0
+"env2.velocity" = 0.8
+"env1.attack" = 0.001
+"env1.release" = 0.05

@@ -1,0 +1,39 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Modelled kit (SPEC §16.7): towards the 909. Punchy driven kick with a click, a noisy snare, bright noisy hats,
+# a long bright crash. gm note map (cowbell 56, clave 75, rim 37, crash 49/57, ride 51/59).
+name = "909-style kit"
+engine = "drum"
+"drum.map" = "gm"
+"drum.kick.tune" = 2.0
+"drum.kick.decay" = 0.4
+"drum.kick.tone" = 0.7
+"drum.kick.snap" = 0.6
+"drum.kick.drive" = 0.5
+"drum.snare.tune" = 3.0
+"drum.snare.decay" = 0.22
+"drum.snare.tone" = 0.7
+"drum.snare.snap" = 0.65
+"drum.clap.decay" = 0.35
+"drum.clap.tone" = 0.6
+"drum.chat.decay" = 0.05
+"drum.chat.tone" = 0.8
+"drum.chat.snap" = 0.3
+"drum.chat.level" = 0.55
+"drum.chat.pan" = 0.2
+"drum.ohat.decay" = 0.35
+"drum.ohat.tone" = 0.8
+"drum.ohat.snap" = 0.3
+"drum.ohat.level" = 0.5
+"drum.ohat.pan" = 0.2
+"drum.tom.decay" = 0.3
+"drum.tom.tone" = 0.5
+"drum.cowbell.level" = 0.5
+"drum.cowbell.pan" = -0.2
+"drum.clave.tone" = 0.6
+"drum.clave.snap" = 0.5
+"drum.cymbal.decay" = 1.8
+"drum.cymbal.tone" = 0.8
+"drum.cymbal.snap" = 0.4
+"drum.cymbal.level" = 0.55
+"drum.cymbal.pan" = -0.2

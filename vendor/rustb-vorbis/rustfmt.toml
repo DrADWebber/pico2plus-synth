@@ -1,0 +1,2 @@
+# fruitjam-synth: the crate keeps its own (default) formatting, not the repository's rustfmt.toml above.
+style_edition = "2024"

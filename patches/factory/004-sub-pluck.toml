@@ -1,0 +1,16 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Pluck"
+engine = "sub"
+"osc1.shape" = "pulse"
+"osc.pulse_width" = 0.3
+"filter.cutoff" = 300.0
+"filter.env_amount" = 5.0
+"filter.keytrack" = 0.8
+"env2.attack" = 0.001
+"env2.decay" = 0.15
+"env2.sustain" = 0.0
+"env1.attack" = 0.001
+"env1.decay" = 0.4
+"env1.sustain" = 0.0
+"env1.release" = 0.3

@@ -1,0 +1,30 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 032: drum grid editor, state and keys (ui/drumgrid.rs). Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/032-grid.tsv 2>&1 | tail -1
+
+grid-undo-levels	crates/synth-core/src/ui/drumgrid.rs	pub const UNDO_LEVELS: usize = 16;	pub const UNDO_LEVELS: usize = 15;	ui::drumgrid
+grid-drop-oldest	crates/synth-core/src/ui/drumgrid.rs	if dropped > 0 && self.recs[tail].first {	if self.recs[tail].first {	ui::drumgrid
+grid-pop-levels	crates/synth-core/src/ui/drumgrid.rs	        if r.first {\n            self.levels = self.levels.saturating_sub(1);	        if !r.first {\n            self.levels = self.levels.saturating_sub(1);	ui::drumgrid
+grid-toggle-off	crates/synth-core/src/ui/drumgrid.rs	if s.is_rest() { hit(key) } else { Step::REST }	if s.is_rest() { hit(key) } else { s }	ui::drumgrid
+grid-accent-toggle	crates/synth-core/src/ui/drumgrid.rs	flags: s.flags ^ ACCENT,	flags: s.flags | ACCENT,	ui::drumgrid
+grid-velocity-base	crates/synth-core/src/ui/drumgrid.rs	let base = if s.is_rest() { hit(key) } else { s };	let base = hit(key);	ui::drumgrid
+grid-prob-cycle	crates/synth-core/src/ui/drumgrid.rs	76..=u8::MAX => 75,	75..=u8::MAX => 75,	ui::drumgrid
+grid-ratchet-wrap	crates/synth-core/src/ui/drumgrid.rs	let r = (s.flags & RATCHET_MASK).wrapping_add(1) & RATCHET_MASK;	let r = (s.flags & RATCHET_MASK).wrapping_add(1);	ui::drumgrid
+grid-offset-clamp	crates/synth-core/src/ui/drumgrid.rs	.clamp(-127, 127);	.clamp(-128, 127);	ui::drumgrid
+grid-solo-mutes	crates/synth-core/src/ui/drumgrid.rs	t.mute = self.mute & bit != 0 || (self.solo != 0 && self.solo & bit == 0);	t.mute = self.mute & bit != 0 || self.solo & bit == 0;	ui::drumgrid
+grid-down-clamp	crates/synth-core/src/ui/drumgrid.rs	Key::Down => self.row = (self.row + 1).min(ROLES - 1),	Key::Down => self.row = (self.row + 1).min(ROLES),	ui::drumgrid
+grid-left-wrap	crates/synth-core/src/ui/drumgrid.rs	Key::Left => self.step = if self.step == 0 { len - 1 } else { self.step - 1 },	Key::Left => self.step = if self.step == 0 { 0 } else { self.step - 1 },	ui::drumgrid
+grid-shift-tab-clamp	crates/synth-core/src/ui/drumgrid.rs	((len - 1) / PAGE * PAGE + self.step).min(len - 1)	(len - 1) / PAGE * PAGE + self.step	ui::drumgrid
+grid-tab-edge	crates/synth-core/src/ui/drumgrid.rs	self.step = if self.step + PAGE < len {	self.step = if self.step + PAGE <= len {	ui::drumgrid
+grid-ctrl-tempo	crates/synth-core/src/ui/drumgrid.rs	Key::Char(b'[') => Some(Action::Tempo(-5)),	Key::Char(b'[') => Some(Action::Tempo(-1)),	ui::drumgrid
+grid-velocity-scale	crates/synth-core/src/ui/drumgrid.rs	14 * (c - b'0')	13 * (c - b'0')	ui::drumgrid
+grid-clear-row-key	crates/synth-core/src/ui/drumgrid.rs	Key::Backspace if mods.shift => return self.clear_row(),	Key::Backspace if mods.ctrl => return self.clear_row(),	ui::drumgrid
+grid-edit-unchanged	crates/synth-core/src/ui/drumgrid.rs	if new == old {	if false {	ui::drumgrid
+grid-new-track-len	crates/synth-core/src/ui/drumgrid.rs	track.len = len;	track.len = 16;	ui::drumgrid
+grid-new-track-mutes	crates/synth-core/src/ui/drumgrid.rs	        self.apply_mutes();\n        Some(t)	        Some(t)	ui::drumgrid
+grid-clear-row-all	crates/synth-core/src/ui/drumgrid.rs	        for i in 0..MAX_STEPS {	        for i in 0..self.len() {	ui::drumgrid
+grid-length-accepted	crates/synth-core/src/ui/drumgrid.rs	if length_of(s as u8, self.info.div).is_some() {	if s > 0 {	ui::drumgrid
+grid-length-cursor	crates/synth-core/src/ui/drumgrid.rs	            t.len = steps;\n        }\n        self.step = self.step.min(self.len() - 1);	            t.len = steps;\n        }	ui::drumgrid
+grid-undo-stops	crates/synth-core/src/ui/drumgrid.rs	            if r.first {\n                break;	            if false {\n                break;	ui::drumgrid
+grid-load-forgets	crates/synth-core/src/ui/drumgrid.rs	self.undo.clear();	self.changed = false;	ui::drumgrid

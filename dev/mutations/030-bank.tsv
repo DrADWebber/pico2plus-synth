@@ -1,0 +1,30 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 030: pattern banks (kit/bank.rs). Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/030-bank.tsv 2>&1 | tail -1
+
+bank-gate	crates/synth-core/src/kit/bank.rs	pub const GATE: u8 = 2;	pub const GATE: u8 = 3;	kit::bank
+bank-soft	crates/synth-core/src/kit/bank.rs	pub const SOFT: u8 = 60;	pub const SOFT: u8 = 64;	kit::bank
+bank-tie-char	crates/synth-core/src/kit/bank.rs	'-' => Step {	'+' => Step {	kit::bank
+bank-accent-flag	crates/synth-core/src/kit/bank.rs	'X' => Step { flags: ACCENT, ..hit },	'X' => Step { flags: 0, ..hit },	kit::bank
+bank-maybe-prob	crates/synth-core/src/kit/bank.rs	'?' => Step { prob: 50, ..hit },	'?' => Step { prob: 51, ..hit },	kit::bank
+bank-write-ratchet2	crates/synth-core/src/kit/bank.rs	(1, _) => ('2', LOUD, 100, 0),	(1, _) => ('3', LOUD, 100, 0),	kit::bank
+bank-write-maybe	crates/synth-core/src/kit/bank.rs	_ if s.velocity == LOUD && s.prob == 50 =>	_ if s.velocity == LOUD && s.prob == 51 =>	kit::bank
+bank-div-16t	crates/synth-core/src/kit/bank.rs	"16t" => Some(StepDiv::SixteenthTriplet),	"16T" => Some(StepDiv::SixteenthTriplet),	kit::bank
+bank-length-4-bars	crates/synth-core/src/kit/bank.rs	for bars in 1..=4_u32 {	for bars in 1..=3_u32 {	kit::bank
+bank-chain-repeat-count	crates/synth-core/src/kit/bank.rs	for _ in 1..n {	for _ in 0..n {	kit::bank
+bank-chain-x0	crates/synth-core/src/kit/bank.rs	if !(1..=CHAIN_MAX).contains(&n) {	if !(0..=CHAIN_MAX).contains(&n) {	kit::bank
+bank-chain-take	crates/synth-core/src/kit/bank.rs	let Some(p) = last.take() else {	let Some(p) = last else {	kit::bank
+bank-chain-column	crates/synth-core/src/kit/bank.rs	BankErrorKind::BadChain, i + 1))	BankErrorKind::BadChain, i))	kit::bank
+bank-swing-range	crates/synth-core/src/kit/bank.rs	s @ (0 | 50..=75) =>	s @ (0 | 50..=76) =>	kit::bank
+bank-steps-range	crates/synth-core/src/kit/bank.rs	Ok(s @ 1..=64) =>	Ok(s @ 0..=64) =>	kit::bank
+bank-row-too-long	crates/synth-core/src/kit/bank.rs	if i >= usize::from(info.steps) {	if i > usize::from(info.steps) {	kit::bank
+bank-duplicate	crates/synth-core/src/kit/bank.rs	if info.roles.contains(&role) {	if info.roles.len() > 99 {	kit::bank
+bank-detail-on-rest	crates/synth-core/src/kit/bank.rs	Some(s) if ok && !s.is_rest() => {	Some(s) if ok => {	kit::bank
+bank-pass-order	crates/synth-core/src/kit/bank.rs	(1, "rows") =>	(0, "rows") =>	kit::bank
+bank-clear	crates/synth-core/src/kit/bank.rs	    p.clear();\n    *info = PatternInfo::new();	    *info = PatternInfo::new();	kit::bank
+bank-not-found	crates/synth-core/src/kit/bank.rs	if next(&mut peek)? == Event::EndArray {	if next(&mut peek)? == Event::EndObject {	kit::bank
+bank-detail-only-if-any	crates/synth-core/src/kit/bank.rs	if details > 0 {	if details > 1 {	kit::bank
+bank-escape-backslash	crates/synth-core/src/kit/bank.rs	'"' | '\\' => write!	'"' => write!	kit::bank
+bank-escape-control	crates/synth-core/src/kit/bank.rs	c if c < ' ' =>	c if c < ' ' && c as u32 != 10 =>	kit::bank
+bank-exact-buffer	crates/synth-core/src/kit/bank.rs	let end = self.len + s.len();	let end = self.len + s.len() + 1;	kit::bank

@@ -1,0 +1,27 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 028b: kit map files (kit/map.rs). Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/028b-json.tsv 2>&1 | tail -1
+
+json-level-min	crates/synth-core/src/kit/map.rs	pub const LEVEL_MIN: f32 = -24.0;	pub const LEVEL_MIN: f32 = -25.0;	kit::map
+json-level-max	crates/synth-core/src/kit/map.rs	pub const LEVEL_MAX: f32 = 6.0;	pub const LEVEL_MAX: f32 = 6.6;	kit::map
+json-pan-max	crates/synth-core/src/kit/map.rs	pub const PAN_MAX: f32 = 1.0;	pub const PAN_MAX: f32 = 1.5;	kit::map
+json-tune-max	crates/synth-core/src/kit/map.rs	pub const TUNE_MAX: i8 = 24;	pub const TUNE_MAX: i8 = 25;	kit::map
+json-range-open	crates/synth-core/src/kit/map.rs	if (lo..=hi).contains(&x) {	if (lo..hi).contains(&x) {	kit::map
+json-tune-open	crates/synth-core/src/kit/map.rs	Some(v) if (-TUNE_MAX..=TUNE_MAX).contains(&v) => Ok(v),	Some(v) if (-TUNE_MAX..TUNE_MAX).contains(&v) => Ok(v),	kit::map
+json-tune-whole	crates/synth-core/src/kit/map.rs	n.as_i32().and_then(|v| i8::try_from(v).ok())	Some(n.as_f32() as i8)	kit::map
+json-unknown-role	crates/synth-core/src/kit/map.rs	            None => r.skip_value()?,\n        }\n    }\n    Ok(())	            None => return Err(r.error(ErrorKind::WrongType)),\n        }\n    }\n    Ok(())	kit::map
+json-clear-first	crates/synth-core/src/kit/map.rs	        self.clear();\n        let mut r = Reader::from_bytes(bytes)?;	        let mut r = Reader::from_bytes(bytes)?;	kit::map
+json-list-replace	crates/synth-core/src/kit/map.rs	    out.clear();\n    loop {	    loop {	kit::map
+json-too-many	crates/synth-core/src/kit/map.rs	if out.push(f).is_err() {\n                    return Err(r.error(ErrorKind::TooMany));\n                }	let _ = out.push(f);	kit::map
+json-null-empty	crates/synth-core/src/kit/map.rs	        Some(Event::Null) => {\n            out.clear();	        Some(Event::Null) => {\n            let _ = out.push('?');	kit::map
+json-source-key	crates/synth-core/src/kit/map.rs	} else if key.eq_str("source") {	} else if key.eq_str("sourc") {	kit::map
+json-tidy-nan	crates/synth-core/src/kit/map.rs	if x.is_nan() { 0.0 } else { x.max(lo).min(hi) }	x.max(lo).min(hi)	kit::map
+json-tune-clamp	crates/synth-core/src/kit/map.rs	let tune = |r: Role| self.tune[r.index()].clamp(-TUNE_MAX, TUNE_MAX);	let tune = |r: Role| self.tune[r.index()];	kit::map
+json-level-omit	crates/synth-core/src/kit/map.rs	object(w, "level", |r| level(r) != 0.0,	object(w, "level", |_| true,	kit::map
+json-comma	crates/synth-core/src/kit/map.rs	            value(w, role)?;\n            first = false;	            value(w, role)?;	kit::map
+json-empty-object	crates/synth-core/src/kit/map.rs	if first { "}" }	if first { " }" }	kit::map
+json-escape-quote	crates/synth-core/src/kit/map.rs	'"' => w.write_str("\\\"")?,	'"' => w.write_str("\"")?,	kit::map
+json-escape-control	crates/synth-core/src/kit/map.rs	c if u32::from(c) < 0x20 =>	c if u32::from(c) < 0x01 =>	kit::map
+json-list-sep	crates/synth-core/src/kit/map.rs	            w.write_str(", ")?;	            w.write_str(",")?;	kit::map
+json-too-long-list	crates/synth-core/src/kit/map.rs	                if !s.decode_into(&mut f) {\n                    return Err(r.error(ErrorKind::TooLong));\n                }	                let _ = s.decode_into(&mut f);	kit::map

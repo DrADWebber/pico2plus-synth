@@ -1,0 +1,30 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 024: UPnP description, Browse request and response reader. Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/024-upnp.tsv 2>&1 | tail -1
+trim-end	crates/synth-core/src/net/upnp.rs	.map_or(start, |e| e + 1)	.map_or(start, |e| e)	net::upnp
+local-prefix	crates/synth-core/src/net/upnp.rs	Some(i) => &name[i + 1..],	Some(i) => &name[i..],	net::upnp
+ent-amp	crates/synth-core/src/net/upnp.rs	b"amp" => 0x26,	b"amp" => 0x24,	net::upnp
+hex-len	crates/synth-core/src/net/upnp.rs	hex.len() <= 6	hex.len() <= 5	net::upnp
+hex-radix	crates/synth-core/src/net/upnp.rs	to_digit(16)	to_digit(10)	net::upnp
+no-nul	crates/synth-core/src/net/upnp.rs	filter(|&c| c != '\0')	filter(|_| true)	net::upnp
+text-entity-reach	crates/synth-core/src/net/upnp.rs	.take(12)	.take(9)	net::upnp
+comment-skip	crates/synth-core/src/net/upnp.rs	rest.starts_with(b"<!--")	rest.starts_with(b"<!-!")	net::upnp
+quoted-gt	crates/synth-core/src/net/upnp.rs	} else if b == b'"' || b == b'\'' {\n                quote = b;	} else if b == b'"' {\n                quote = b;	net::upnp
+type-trim	crates/synth-core/src/net/upnp.rs	trim_ws(service_type).starts_with(CONTENT_DIRECTORY)	service_type.starts_with(CONTENT_DIRECTORY)	net::upnp
+first-cd	crates/synth-core/src/net/upnp.rs	if found.is_none() && trim_ws	if trim_ws	net::upnp
+first-name	crates/synth-core/src/net/upnp.rs	b"friendlyName" if name_raw.is_none() =>	b"friendlyName" =>	net::upnp
+url-base	crates/synth-core/src/net/upnp.rs	b"URLBase" => url_base = text,	b"URLBaseX" => url_base = text,	net::upnp
+rel-folder	crates/synth-core/src/net/upnp.rs	path.rfind('/').map_or(0, |i| i + 1)	path.rfind('/').map_or(0, |i| i)	net::upnp
+other-scheme	crates/synth-core/src/net/upnp.rs	if control.contains("://") {	if control.contains(":///") {	net::upnp
+esc-apos	crates/synth-core/src/net/upnp.rs	b'\'' => emit(b"&apos;"),	b'\'' => emit(b"'"),	net::upnp
+body-piece	crates/synth-core/src/net/upnp.rs	emit(b"</StartingIndex><RequestedCount>");	emit(b"</StartingIndex> <RequestedCount>");	net::upnp
+min-out	crates/synth-core/src/net/upnp.rs	out.len() - written >= MIN_OUT	out.len() - written >= 1	net::upnp
+cdata-third-bracket	crates/synth-core/src/net/upnp.rs	if self.brackets == 2 {	if self.brackets == 3 {	net::upnp
+cdata-start	crates/synth-core/src/net/upnp.rs	== b"![CDATA[" {	== b"![CDATA" {	net::upnp
+number-room	crates/synth-core/src/net/upnp.rs	const NUMBER: usize = 16;	const NUMBER: usize = 17;	net::upnp
+fault-default	crates/synth-core/src/net/upnp.rs	self.error_code.unwrap_or(0)	self.error_code.unwrap_or(1)	net::upnp
+count-trim	crates/synth-core/src/net/upnp.rs	super::parse_u32(trim_ws(&self.text[..self.text_len]))	super::parse_u32(&self.text[..self.text_len])	net::upnp
+empty-result	crates/synth-core/src/net/upnp.rs	self.in_result = !empty;	self.in_result = true;	net::upnp
+sticky	crates/synth-core/src/net/upnp.rs	self.error = Some(e);	let _ = e;	net::upnp
+stop-at-end	crates/synth-core/src/net/upnp.rs	while consumed < input.len() && !self.done && out.len()	while consumed < input.len() && out.len()	net::upnp

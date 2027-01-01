@@ -1,0 +1,25 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 026: survivors of the config, gesture and Morse tests. Every line must be killed by the new tests in
+# crates/synth-core/tests/kill_config_ui.rs. Run: dev/mutate.sh dev/mutations/026-config-ui.tsv 2>&1 | grep -v baseline | tail -22
+
+g-gap-le	crates/synth-core/src/ui/gesture.rs	Phase::WaitSecond { released } if now.wrapping_sub(released) <= DOUBLE_GAP_MS => {	Phase::WaitSecond { released } if now.wrapping_sub(released) < DOUBLE_GAP_MS => {	test:kill_config_ui
+g-short-lt	crates/synth-core/src/ui/gesture.rs	Phase::Down { since, second } if now.wrapping_sub(since) < SHORT_MAX_MS => {	Phase::Down { since, second } if now.wrapping_sub(since) <= SHORT_MAX_MS => {	test:kill_config_ui
+g-short-450	crates/synth-core/src/ui/gesture.rs	pub const SHORT_MAX_MS: u32 = 400;	pub const SHORT_MAX_MS: u32 = 450;	test:kill_config_ui
+g-rare-lost	crates/synth-core/src/ui/gesture.rs	Phase::WaitSecond { .. } => Some(Gesture::Short),	Phase::WaitSecond { .. } => None,	test:kill_config_ui
+g-second-held	crates/synth-core/src/ui/gesture.rs	if second && held >= SHORT_MAX_MS {	if second && held >= LONG_MS {	test:kill_config_ui
+g-is-pressed-raw	crates/synth-core/src/ui/gesture.rs	pub fn is_pressed(&self) -> bool {\n        self.stable	pub fn is_pressed(&self) -> bool {\n        self.raw	test:kill_config_ui
+m-period	crates/synth-core/src/ui/morse.rs	'.' => Some(".-.-.-"),	'.' => Some(".-.-."),	test:kill_config_ui
+m-name-digits	crates/synth-core/src/ui/morse.rs	for c in name.chars().filter(char::is_ascii_alphanumeric) {	for c in name.chars().filter(char::is_ascii_alphabetic) {	test:kill_config_ui
+m-msg-digits	crates/synth-core/src/ui/morse.rs	if !c.is_ascii_alphanumeric() {\n                continue;	if !c.is_ascii_alphabetic() {\n                continue;	test:kill_config_ui
+m-stem-rfind	crates/synth-core/src/ui/morse.rs	let stem = match base.rfind('.') {	let stem = match base.find('.') {	test:kill_config_ui
+m-lead-space	crates/synth-core/src/ui/morse.rs	space = !out.is_empty();	space = true;	test:kill_config_ui
+m-cyan	crates/synth-core/src/ui/morse.rs	Colour::Cyan => (0, 255, 255),	Colour::Cyan => (0, 0, 255),	test:kill_config_ui
+m-green	crates/synth-core/src/ui/morse.rs	Colour::Green => (0, 255, 0),	Colour::Green => (0, 255, 255),	test:kill_config_ui
+m-set-wpm	crates/synth-core/src/ui/morse.rs	pub fn set_wpm(&mut self, wpm: u8) {\n        self.timing = Timing::new(wpm);	pub fn set_wpm(&mut self, wpm: u8) {\n        let _ = Timing::new(wpm);	test:kill_config_ui
+m-stop	crates/synth-core/src/ui/morse.rs	self.message = None;\n        self.element = None;\n    }\n\n    /// A message is being sent.	self.message = None;\n    }\n\n    /// A message is being sent.	test:kill_config_ui
+m-wpm-default	crates/synth-core/src/ui/morse.rs	pub const WPM_DEFAULT: u8 = 12;	pub const WPM_DEFAULT: u8 = 15;	test:kill_config_ui
+c-crlf	crates/synth-core/src/config.rs	| b'\r') = self.peek() {	) = self.peek() {	test:kill_config_ui
+c-exp-plus	crates/synth-core/src/config.rs	if let Some(b'+' | b'-') = self.peek() {	if let Some(b'-') = self.peek() {	test:kill_config_ui
+c-ctrl-write	crates/synth-core/src/config.rs	c if u32::from(c) < 0x20 => write!	c if u32::from(c) < 0x1F => write!	test:kill_config_ui
+c-ctrl-read	crates/synth-core/src/config.rs	Some(0..=0x1F) => return Err(self.here(ErrorKind::ControlChar)),	Some(0..=0x1E) => return Err(self.here(ErrorKind::ControlChar)),	test:kill_config_ui

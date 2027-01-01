@@ -1,0 +1,32 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# A factory multi. Parts name a factory patch by file name (patches/factory/, without .toml); other keys are
+# part.* parameters for that part, and [settings] holds FX and master parameters.
+name = "Club Starter"
+
+[parts.1]
+patch = "025-sub-acid-bass"
+"part.channel" = 1
+
+[parts.2]
+patch = "026-sub-supersaw"
+"part.channel" = 2
+"part.send_reverb" = 0.3
+"part.send_delay" = 0.2
+
+[parts.3]
+patch = "031-wt-arp"
+"part.channel" = 3
+"part.send_delay" = 0.4
+
+[parts.4]
+patch = "003-sub-pad"
+"part.channel" = 4
+"part.send_reverb" = 0.5
+"part.send_chorus" = 0.4
+
+[settings]
+"master.tempo" = 124.0
+"delay.sync" = "1/8."
+"delay.feedback" = 0.4
+"reverb.decay" = 2.5

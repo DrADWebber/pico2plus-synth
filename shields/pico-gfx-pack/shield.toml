@@ -1,0 +1,35 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Pimoroni Pico GFX Pack (HARDWARE.md 3): ST7567 128x64 LCD on SPI0, RGBW backlight, 5 buttons (active low).
+# The [[pin]] claims (an array of tables; written inline to keep the file short).
+pin = [
+    { gpio = 4, function = "qwst.sda", shared = "i2c0" },
+    { gpio = 5, function = "qwst.scl", shared = "i2c0" },
+    { gpio = 6, function = "backlight.r" },
+    { gpio = 7, function = "backlight.g" },
+    { gpio = 8, function = "backlight.b" },
+    { gpio = 9, function = "backlight.w" },
+    { gpio = 12, function = "button.a" },
+    { gpio = 13, function = "button.b" },
+    { gpio = 14, function = "button.c" },
+    { gpio = 15, function = "button.d" },
+    { gpio = 17, function = "lcd.cs" },
+    { gpio = 18, function = "lcd.sck" },
+    { gpio = 19, function = "lcd.mosi" },
+    { gpio = 20, function = "lcd.dc" },
+    { gpio = 21, function = "lcd.reset" },
+    { gpio = 22, function = "button.e" },
+]
+
+[display]
+driver = "st7567"
+pins = ["lcd.cs", "lcd.sck", "lcd.mosi", "lcd.dc", "lcd.reset"]
+cols = 21
+rows = 8
+
+[input]
+buttons = ["button.a", "button.b", "button.c", "button.d", "button.e"]
+
+[[indicator]]
+driver = "rgb"
+pins = ["backlight.r", "backlight.g", "backlight.b"]

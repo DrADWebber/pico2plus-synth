@@ -1,0 +1,301 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Modelled kit listening scene (PLAN M8.31, SPEC §16.7): four bars at 120 BPM on 037-drum-cr78-style: hats, then ride,
+# cowbell, clave, rim, crash and a tom fill. Render: synth-host render scenes/kit-cr78.toml -o out/kits/cr78-style.wav
+
+seconds = 10.000
+
+[parts.1]
+patch = "patches/factory/037-drum-cr78-style.toml"
+channel = 10
+[[events]]
+at = 0.0000
+note = { part = 1, key = 42, velocity = 100, length = 0.05 }
+[[events]]
+at = 0.0000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 0.0000
+note = { part = 1, key = 49, velocity = 110, length = 0.05 }
+[[events]]
+at = 0.1250
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 0.2500
+note = { part = 1, key = 46, velocity = 100, length = 0.05 }
+[[events]]
+at = 0.3750
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 0.5000
+note = { part = 1, key = 42, velocity = 100, length = 0.05 }
+[[events]]
+at = 0.5000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 0.5000
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 0.6250
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 0.7500
+note = { part = 1, key = 46, velocity = 100, length = 0.05 }
+[[events]]
+at = 0.8750
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 1.0000
+note = { part = 1, key = 42, velocity = 100, length = 0.05 }
+[[events]]
+at = 1.0000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 1.1250
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 1.2500
+note = { part = 1, key = 46, velocity = 100, length = 0.05 }
+[[events]]
+at = 1.3750
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 1.5000
+note = { part = 1, key = 42, velocity = 100, length = 0.05 }
+[[events]]
+at = 1.5000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 1.5000
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 1.6250
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 1.7500
+note = { part = 1, key = 46, velocity = 100, length = 0.05 }
+[[events]]
+at = 1.8750
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 2.0000
+note = { part = 1, key = 42, velocity = 100, length = 0.05 }
+[[events]]
+at = 2.0000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 2.1250
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 2.2500
+note = { part = 1, key = 46, velocity = 100, length = 0.05 }
+[[events]]
+at = 2.3750
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 2.5000
+note = { part = 1, key = 42, velocity = 100, length = 0.05 }
+[[events]]
+at = 2.5000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 2.5000
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 2.6250
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 2.7500
+note = { part = 1, key = 46, velocity = 100, length = 0.05 }
+[[events]]
+at = 2.8750
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 3.0000
+note = { part = 1, key = 42, velocity = 100, length = 0.05 }
+[[events]]
+at = 3.0000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 3.1250
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 3.2500
+note = { part = 1, key = 46, velocity = 100, length = 0.05 }
+[[events]]
+at = 3.3750
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 3.5000
+note = { part = 1, key = 42, velocity = 100, length = 0.05 }
+[[events]]
+at = 3.5000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 3.5000
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 3.5000
+note = { part = 1, key = 39, velocity = 100, length = 0.05 }
+[[events]]
+at = 3.6250
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 3.7500
+note = { part = 1, key = 46, velocity = 100, length = 0.05 }
+[[events]]
+at = 3.8750
+note = { part = 1, key = 42, velocity = 75, length = 0.05 }
+[[events]]
+at = 4.0000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 4.0000
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 4.0000
+note = { part = 1, key = 49, velocity = 110, length = 0.05 }
+[[events]]
+at = 4.2500
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 4.2500
+note = { part = 1, key = 75, velocity = 90, length = 0.05 }
+[[events]]
+at = 4.3750
+note = { part = 1, key = 56, velocity = 95, length = 0.05 }
+[[events]]
+at = 4.5000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 4.5000
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 4.5000
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 4.7500
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 4.7500
+note = { part = 1, key = 75, velocity = 90, length = 0.05 }
+[[events]]
+at = 4.8750
+note = { part = 1, key = 56, velocity = 95, length = 0.05 }
+[[events]]
+at = 5.0000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 5.0000
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 5.1250
+note = { part = 1, key = 37, velocity = 100, length = 0.05 }
+[[events]]
+at = 5.2500
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 5.2500
+note = { part = 1, key = 75, velocity = 90, length = 0.05 }
+[[events]]
+at = 5.3750
+note = { part = 1, key = 56, velocity = 95, length = 0.05 }
+[[events]]
+at = 5.5000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 5.5000
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 5.5000
+note = { part = 1, key = 39, velocity = 100, length = 0.05 }
+[[events]]
+at = 5.5000
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 5.7500
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 5.7500
+note = { part = 1, key = 75, velocity = 90, length = 0.05 }
+[[events]]
+at = 6.0000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 6.0000
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 6.2500
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 6.2500
+note = { part = 1, key = 75, velocity = 90, length = 0.05 }
+[[events]]
+at = 6.3750
+note = { part = 1, key = 56, velocity = 95, length = 0.05 }
+[[events]]
+at = 6.5000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 6.5000
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 6.5000
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 6.7500
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 6.7500
+note = { part = 1, key = 75, velocity = 90, length = 0.05 }
+[[events]]
+at = 6.8750
+note = { part = 1, key = 56, velocity = 95, length = 0.05 }
+[[events]]
+at = 7.0000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 7.0000
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 7.1250
+note = { part = 1, key = 37, velocity = 100, length = 0.05 }
+[[events]]
+at = 7.2500
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 7.2500
+note = { part = 1, key = 75, velocity = 90, length = 0.05 }
+[[events]]
+at = 7.3750
+note = { part = 1, key = 56, velocity = 95, length = 0.05 }
+[[events]]
+at = 7.5000
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 7.5000
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 7.5000
+note = { part = 1, key = 39, velocity = 100, length = 0.05 }
+[[events]]
+at = 7.5000
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 7.5000
+note = { part = 1, key = 50, velocity = 105, length = 0.05 }
+[[events]]
+at = 7.6250
+note = { part = 1, key = 47, velocity = 105, length = 0.05 }
+[[events]]
+at = 7.7500
+note = { part = 1, key = 51, velocity = 85, length = 0.05 }
+[[events]]
+at = 7.7500
+note = { part = 1, key = 75, velocity = 90, length = 0.05 }
+[[events]]
+at = 7.7500
+note = { part = 1, key = 45, velocity = 105, length = 0.05 }
+[[events]]
+at = 7.8750
+note = { part = 1, key = 43, velocity = 105, length = 0.05 }

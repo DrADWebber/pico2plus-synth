@@ -1,0 +1,15 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Brass"
+engine = "sub"
+"osc2.level" = 0.7
+"osc2.fine" = 6.0
+"filter.cutoff" = 600.0
+"filter.env_amount" = 3.5
+"filter.resonance" = 0.2
+"env2.attack" = 0.08
+"env2.decay" = 0.5
+"env2.sustain" = 0.5
+"env1.attack" = 0.05
+"env1.release" = 0.25
+"env2.velocity" = 0.6

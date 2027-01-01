@@ -1,0 +1,27 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Smoke test scene (PLAN M1.5): a chord, a note, a parameter change and a volume CC.
+seconds = 2.0
+
+[parts.1]
+patch = "patches/test/000-init.toml"
+channel = 1
+
+[[events]]
+at = 0.0
+note = { part = 1, key = 60, velocity = 100, length = 1.0 }
+[[events]]
+at = 0.0
+note = { part = 1, key = 64, velocity = 100, length = 1.0 }
+[[events]]
+at = 0.0
+note = { part = 1, key = 67, velocity = 100, length = 1.0 }
+[[events]]
+at = 1.0
+note = { part = 1, key = 72, velocity = 100, length = 0.5 }
+[[events]]
+at = 1.2
+set = { part = 1, key = "amp.level", value = 0.5 }
+[[events]]
+at = 1.5
+cc = { channel = 1, cc = 7, value = 64 }

@@ -1,0 +1,25 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 021: HTTP response and SSDP parsers. Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/021-http.tsv 2>&1 | tail -1
+
+http-chunk-end-skipped	crates/synth-core/src/net/http.rs	                            State::ChunkEnd\n	                            State::ChunkSize\n	net::
+http-body-past-length	crates/synth-core/src/net/http.rs	n = n.min(self.remaining as usize);	n = n.min(self.remaining as usize + 1).min(input.len() - i);	net::
+http-line-limit-one-short	crates/synth-core/src/net/http.rs	if self.line_len == MAX_LINE {	if self.line_len == MAX_LINE - 1 {	net::
+http-cr-kept	crates/synth-core/src/net/http.rs	self.on_line(strip_cr(&line[..len]))	self.on_line(&line[..len])	net::
+http-hex-upper	crates/synth-core/src/net/http.rs	b'A'..=b'F' => d - b'A' + 10,	b'A'..=b'F' => d - b'A' + 11,	net::
+http-chunk-overflow-early	crates/synth-core/src/net/http.rs	if size > u32::MAX >> 4 {	if size > u32::MAX >> 8 {	net::
+http-chunk-ext-not-cut	crates/synth-core/src/net/http.rs	let digits = trim(line.split(|&b| b == b';').next().unwrap_or(line));	let digits = trim(line);	net::
+http-trailers-end-early	crates/synth-core/src/net/http.rs	State::Trailers => {\n                if line.is_empty() {	State::Trailers => {\n                if !line.is_empty() || line.is_empty() {	net::
+http-length-kept-with-chunked	crates/synth-core/src/net/http.rs	h.content_length = None;	h.content_length = h.content_length;	net::
+http-204-has-body	crates/synth-core/src/net/http.rs	h.status == 204	h.status == 205	net::
+http-finish-any-body	crates/synth-core/src/net/http.rs	self.state == State::Done || (self.state == State::Body && self.to_close)	self.state == State::Done || self.state == State::Body	net::
+http-first-coding	crates/synth-core/src/net/http.rs	value.rsplit(	value.split(	net::
+http-status-600	crates/synth-core/src/net/http.rs	(100..=599)	(100..=600)	net::
+http-length-dup	crates/synth-core/src/net/http.rs	is_some_and(|c| c != n)	is_some_and(|c| c == n)	net::
+http-error-not-sticky	crates/synth-core/src/net/http.rs	if let Some(e) = self.error {\n            return Err(e);\n        }\n        let (mut i, mut w)	let (mut i, mut w)	net::
+ssdp-any-2xx	crates/synth-core/src/net/ssdp.rs	.strip_prefix(b"HTTP/1.1 200")	.strip_prefix(b"HTTP/1.1 2")	net::
+ssdp-headers-past-empty-line	crates/synth-core/src/net/ssdp.rs	        if line.is_empty() {\n            break;	        if line.is_empty() {\n            continue;	net::
+ssdp-mx-zero	crates/synth-core/src/net/ssdp.rs	mx.clamp(1, 5)	mx.clamp(0, 5)	net::
+ssdp-control-bytes	crates/synth-core/src/net/ssdp.rs	(0x20..=0x7E).contains(b)	(0x01..=0x7E).contains(b)	net::
+writer-never-full	crates/synth-core/src/net/mod.rs	None => self.full = true,	None => {}	net::

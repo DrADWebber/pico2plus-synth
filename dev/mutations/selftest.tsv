@@ -1,0 +1,10 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Self-test for dev/mutate.sh (dev/mutate.sh --self-test expects exactly 1 killed, 1 survived and 2 invalid).
+# self-killed: its first filter passes, the second fails (a comma-separated list). self-invalid-compile looks for the
+# text self-killed changes, so it is "does not compile" only if the runner restored the file in between.
+
+self-killed	crates/synth-core/src/dsp/pitch.rs	pub const A4_DEFAULT_HZ: f32 = 440.0;	pub const A4_DEFAULT_HZ: f32 = 441.0;	dsp::pitch::tests::phase_increment_of_a_quarter_sample_rate_is_a_quarter,dsp::pitch::tests::a4_is_440_hz_by_default
+self-survived	crates/synth-core/src/dsp/pitch.rs	pub const A4_MAX_HZ: f32 = 466.0;	pub const A4_MAX_HZ: f32 = 466.5;	dsp::pitch::tests::a4_is_440_hz_by_default
+self-invalid-find	crates/synth-core/src/dsp/pitch.rs	THIS_TEXT_DOES_NOT_EXIST_ANYWHERE_XYZ	anything	dsp::pitch
+self-invalid-compile	crates/synth-core/src/dsp/pitch.rs	pub const A4_DEFAULT_HZ: f32 = 440.0;	pub const A4_DEFAULT_HZ: f32 = 440.0	dsp::pitch

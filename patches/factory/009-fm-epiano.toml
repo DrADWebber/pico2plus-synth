@@ -1,0 +1,26 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "FM E-Piano"
+engine = "fm"
+"fm.algorithm" = "4"
+"fm.op1.level" = 1.0
+"fm.op1.decay" = 1.8
+"fm.op1.sustain" = 0.2
+"fm.op1.velocity" = 0.5
+"fm.op2.ratio" = 1.0
+"fm.op2.level" = 0.25
+"fm.op2.decay" = 0.6
+"fm.op2.sustain" = 0.1
+"fm.op2.velocity" = 0.8
+"fm.op3.ratio" = 1.0
+"fm.op3.level" = 0.6
+"fm.op3.decay" = 1.2
+"fm.op3.sustain" = 0.1
+"fm.op4.ratio" = 14.0
+"fm.op4.level" = 0.08
+"fm.op4.decay" = 0.15
+"fm.op4.sustain" = 0.0
+"fm.op4.velocity" = 1.0
+"env1.attack" = 0.001
+"env1.sustain" = 1.0
+"env1.release" = 0.4

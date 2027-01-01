@@ -1,0 +1,29 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Pimoroni Pico Plus 2 (HARDWARE.md "Pimoroni boards and packs", 1a). SPEC §15.2.
+# The [[pin]] claims (an array of tables; written inline to keep the file short).
+pin = [
+    { gpio = 4, function = "qwst.sda", shared = "i2c0" },
+    { gpio = 5, function = "qwst.scl", shared = "i2c0" },
+    { gpio = 24, function = "vbus.sense" },
+    { gpio = 25, function = "led" },
+    { gpio = 45, function = "button.boot" },
+    { gpio = 47, function = "psram.cs" },
+]
+
+[board]
+chip = "rp2350b"
+flash_mb = 16
+psram_mb = 8
+
+[input]
+buttons = ["button.boot"]
+usb_host = false
+
+[[indicator]]
+driver = "led"
+pins = ["led"]
+
+[storage]
+driver = "flash"
+pins = []

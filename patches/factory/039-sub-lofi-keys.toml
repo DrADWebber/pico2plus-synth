@@ -1,0 +1,26 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Lo-fi Keys"
+engine = "sub"
+"osc1.shape" = "triangle"
+"osc2.shape" = "sine"
+"osc2.level" = 0.5
+"osc2.octave" = 1
+"filter.cutoff" = 1400.0
+"filter.resonance" = 0.1
+"filter.env_amount" = 1.2
+"filter.keytrack" = 0.4
+"filter.drive" = 0.3
+"env2.attack" = 0.002
+"env2.decay" = 0.5
+"env2.sustain" = 0.0
+"env2.velocity" = 0.6
+"env1.attack" = 0.003
+"env1.decay" = 1.6
+"env1.sustain" = 0.3
+"env1.release" = 0.45
+"lfo1.shape" = "sine"
+"lfo1.rate" = 0.7
+"matrix.1.source" = "lfo1"
+"matrix.1.dest" = "pitch"
+"matrix.1.amount" = 0.002

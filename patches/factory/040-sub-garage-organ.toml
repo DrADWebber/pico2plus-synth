@@ -1,0 +1,21 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Garage Organ"
+engine = "sub"
+"amp.level" = 0.4
+"osc1.shape" = "pulse"
+"osc.pulse_width" = 0.5
+"osc2.shape" = "sine"
+"osc2.level" = 0.6
+"osc2.octave" = 1
+"filter.cutoff" = 2800.0
+"filter.resonance" = 0.15
+"filter.env_amount" = 0.8
+"filter.keytrack" = 0.5
+"env2.attack" = 0.001
+"env2.decay" = 0.12
+"env2.sustain" = 0.0
+"env1.attack" = 0.002
+"env1.decay" = 0.25
+"env1.sustain" = 0.8
+"env1.release" = 0.08

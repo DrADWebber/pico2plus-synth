@@ -1,0 +1,10 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Drawbar Organ"
+engine = "wavetable"
+"wt.osc1.table" = "drawbars"
+"wt.osc1.pos" = 0.7
+"env1.attack" = 0.005
+"env1.sustain" = 1.0
+"env1.release" = 0.06
+"lfo1.pitch_depth" = 0.1

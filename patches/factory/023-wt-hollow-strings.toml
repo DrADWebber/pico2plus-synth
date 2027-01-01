@@ -1,0 +1,14 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Hollow Strings"
+engine = "wavetable"
+"wt.osc1.table" = "hollow"
+"wt.osc2.table" = "triangle-saw"
+"wt.osc2.level" = 0.6
+"wt.osc2.fine" = -7.0
+"wt.osc1.pos" = 0.4
+"wt.osc2.pos" = 0.8
+"filter.cutoff" = 4000.0
+"env1.attack" = 0.35
+"env1.sustain" = 0.9
+"env1.release" = 0.8

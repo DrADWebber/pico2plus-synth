@@ -1,0 +1,20 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Vowel Pad"
+engine = "wavetable"
+"wt.osc1.table" = "vowels"
+"wt.osc2.table" = "vowels"
+"wt.osc2.level" = 0.7
+"wt.osc2.fine" = 8.0
+"matrix.1.source" = "lfo2"
+"matrix.1.dest" = "wt.pos1"
+"matrix.1.amount" = 0.45
+"matrix.2.source" = "lfo2"
+"matrix.2.dest" = "wt.pos2"
+"matrix.2.amount" = -0.45
+"wt.osc1.pos" = 0.5
+"wt.osc2.pos" = 0.5
+"lfo2.rate" = 0.15
+"env1.attack" = 0.7
+"env1.sustain" = 0.9
+"env1.release" = 1.5

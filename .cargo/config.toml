@@ -1,0 +1,6 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[env]
+# The Synth is ~330 KB (effect buffers, wavetable pool). The firmware keeps it in a static, but debug-build tests
+# move it around on the test threads' stacks, which default to 2 MB. Give test threads 32 MB.
+RUST_MIN_STACK = "33554432"

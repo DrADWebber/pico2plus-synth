@@ -1,0 +1,93 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Drums (PLAN M7.1): two bars of a four-on-the-floor beat at 124 BPM on the factory drum kit (channel 10).
+seconds = 4.471
+
+[parts.1]
+patch = "patches/factory/033-drum-kit.toml"
+channel = 10
+
+[[events]]
+at = 0.0
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 0.0
+note = { part = 1, key = 42, velocity = 95, length = 0.05 }
+[[events]]
+at = 0.2419
+note = { part = 1, key = 42, velocity = 80, length = 0.05 }
+[[events]]
+at = 0.4839
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 0.4839
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 0.4839
+note = { part = 1, key = 42, velocity = 95, length = 0.05 }
+[[events]]
+at = 0.7258
+note = { part = 1, key = 42, velocity = 80, length = 0.05 }
+[[events]]
+at = 0.9677
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 0.9677
+note = { part = 1, key = 42, velocity = 95, length = 0.05 }
+[[events]]
+at = 1.2097
+note = { part = 1, key = 42, velocity = 80, length = 0.05 }
+[[events]]
+at = 1.4516
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 1.4516
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 1.4516
+note = { part = 1, key = 42, velocity = 95, length = 0.05 }
+[[events]]
+at = 1.6935
+note = { part = 1, key = 46, velocity = 90, length = 0.05 }
+[[events]]
+at = 1.9355
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 1.9355
+note = { part = 1, key = 42, velocity = 95, length = 0.05 }
+[[events]]
+at = 2.1774
+note = { part = 1, key = 42, velocity = 80, length = 0.05 }
+[[events]]
+at = 2.4194
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 2.4194
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 2.4194
+note = { part = 1, key = 42, velocity = 95, length = 0.05 }
+[[events]]
+at = 2.6613
+note = { part = 1, key = 42, velocity = 80, length = 0.05 }
+[[events]]
+at = 2.9032
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 2.9032
+note = { part = 1, key = 42, velocity = 95, length = 0.05 }
+[[events]]
+at = 3.1452
+note = { part = 1, key = 42, velocity = 80, length = 0.05 }
+[[events]]
+at = 3.3871
+note = { part = 1, key = 36, velocity = 120, length = 0.05 }
+[[events]]
+at = 3.3871
+note = { part = 1, key = 38, velocity = 110, length = 0.05 }
+[[events]]
+at = 3.3871
+note = { part = 1, key = 42, velocity = 95, length = 0.05 }
+[[events]]
+at = 3.629
+note = { part = 1, key = 46, velocity = 90, length = 0.05 }

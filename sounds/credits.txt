@@ -1,0 +1,4 @@
+Built-in sounds: TimGM6mb (c) 2004 Tim Brechbill, 2010 David Bolton, GPL-2, source
+github.com/musescore/musescore-old commit 90c33ef9 (unmodified); TR-909 by Janne G:son Berg,
+cut up by altemark, freesound.org/people/altemark/packs/1643, CC BY 4.0 (trimmed, resampled);
+TR-808 by Michael Fischer (CC0); CR-78, Oberheim DX by oceansonmars (CC0). See THIRD_PARTY.md.

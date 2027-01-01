@@ -1,0 +1,17 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Strings"
+engine = "sub"
+"osc1.shape" = "pulse"
+"osc2.shape" = "saw"
+"osc2.level" = 0.8
+"osc2.fine" = 7.0
+"osc.pulse_width" = 0.4
+"matrix.1.source" = "lfo1"
+"matrix.1.dest" = "pulse.width"
+"matrix.1.amount" = 0.3
+"lfo1.rate" = 4.5
+"filter.cutoff" = 3500.0
+"env1.attack" = 0.4
+"env1.sustain" = 0.9
+"env1.release" = 0.9

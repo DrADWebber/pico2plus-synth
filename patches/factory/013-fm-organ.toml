@@ -1,0 +1,18 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "FM Organ"
+engine = "fm"
+"fm.algorithm" = "8"
+"fm.op1.ratio" = 1.0
+"fm.op1.level" = 0.9
+"fm.op2.ratio" = 2.0
+"fm.op2.level" = 0.6
+"fm.op3.ratio" = 3.0
+"fm.op3.level" = 0.4
+"fm.op4.ratio" = 4.0
+"fm.op4.level" = 0.3
+"fm.op4.release" = 0.05
+"env1.attack" = 0.005
+"env1.sustain" = 1.0
+"env1.release" = 0.08
+"lfo1.pitch_depth" = 0.15

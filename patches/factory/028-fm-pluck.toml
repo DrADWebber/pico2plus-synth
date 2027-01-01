@@ -1,0 +1,14 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "FM Pluck"
+engine = "fm"
+"fm.algorithm" = "1"
+"fm.op1.decay" = 0.5
+"fm.op1.sustain" = 0.0
+"fm.op2.ratio" = 3.0
+"fm.op2.level" = 0.45
+"fm.op2.decay" = 0.12
+"fm.op2.sustain" = 0.0
+"fm.op2.velocity" = 0.7
+"env1.sustain" = 1.0
+"env1.release" = 0.3

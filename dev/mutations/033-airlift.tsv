@@ -1,0 +1,30 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 033: AirLift (nina-fw) frames and reply parser. Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/033-airlift.tsv 2>&1 | tail -1
+
+al-start	crates/synth-core/src/net/airlift.rs	pub const START_CMD: u8 = 0xE0;	pub const START_CMD: u8 = 0xE1;	net::airlift
+al-end	crates/synth-core/src/net/airlift.rs	pub const END_CMD: u8 = 0xEE;	pub const END_CMD: u8 = 0xED;	net::airlift
+al-err	crates/synth-core/src/net/airlift.rs	pub const ERR_CMD: u8 = 0xEF;	pub const ERR_CMD: u8 = 0xEC;	net::airlift
+al-reply-flag	crates/synth-core/src/net/airlift.rs	pub const REPLY_FLAG: u8 = 0x80;	pub const REPLY_FLAG: u8 = 0x40;	net::airlift
+al-max-frame	crates/synth-core/src/net/airlift.rs	pub const MAX_FRAME: usize = 4092;	pub const MAX_FRAME: usize = 4096;	net::airlift
+al-max-params	crates/synth-core/src/net/airlift.rs	pub const MAX_PARAMS: usize = 64;	pub const MAX_PARAMS: usize = 63;	net::airlift
+al-max-skip	crates/synth-core/src/net/airlift.rs	pub const MAX_SKIP: u8 = 10;	pub const MAX_SKIP: u8 = 11;	net::airlift
+al-param-count	crates/synth-core/src/net/airlift.rs	let count = u8::try_from(params.len()).ok()?;	let count = params.len() as u8;	net::airlift
+al-request-flag	crates/synth-core/src/net/airlift.rs	w.push(&[START_CMD, cmd & !REPLY_FLAG, count]);	w.push(&[START_CMD, cmd, count]);	net::airlift
+al-byte-len	crates/synth-core/src/net/airlift.rs	LenWidth::Byte => w.push(&[u8::try_from(p.len()).ok()?]),	LenWidth::Byte => w.push(&[p.len() as u8]),	net::airlift
+al-word-order	crates/synth-core/src/net/airlift.rs	.to_be_bytes()),	.to_le_bytes()),	net::airlift
+al-pad-4	crates/synth-core/src/net/airlift.rs	len.next_multiple_of(4)	len.next_multiple_of(2)	net::airlift
+al-frame-limit	crates/synth-core/src/net/airlift.rs	if padded > MAX_FRAME {	if padded > MAX_FRAME + 4 {	net::airlift
+al-pad-byte	crates/synth-core/src/net/airlift.rs	.fill(0);	.fill(0xFF);	net::airlift
+al-skip-step	crates/synth-core/src/net/airlift.rs	self.skipped += 1;	self.skipped += 2;	net::airlift
+al-done-index	crates/synth-core/src/net/airlift.rs	State::Done => return Ok(Some(i)),	State::Done => return Ok(Some(i + 1)),	net::airlift
+al-err-cmd	crates/synth-core/src/net/airlift.rs	ERR_CMD => State::Failed(ReplyError::ErrCmd),	ERR_CMD => State::Start,	net::airlift
+al-skip-limit	crates/synth-core/src/net/airlift.rs	_ if self.skipped < MAX_SKIP => {	_ if self.skipped <= MAX_SKIP => {	net::airlift
+al-command-check	crates/synth-core/src/net/airlift.rs	if b == self.cmd | REPLY_FLAG {	if b & !REPLY_FLAG == self.cmd {	net::airlift
+al-too-many	crates/synth-core/src/net/airlift.rs	if usize::from(b) > MAX_PARAMS {	if usize::from(b) >= MAX_PARAMS {	net::airlift
+al-len-high	crates/synth-core/src/net/airlift.rs	self.left = usize::from(b) << 8;	self.left = usize::from(b) << 4;	net::airlift
+al-too-long	crates/synth-core/src/net/airlift.rs	if self.left > self.data.len() - self.used {	if self.left >= self.data.len() - self.used {	net::airlift
+al-param-start	crates/synth-core/src/net/airlift.rs	*self.ends.get(i - 1)?	*self.ends.get(i)?	net::airlift
+al-param-bound	crates/synth-core/src/net/airlift.rs	if i >= self.count() {	if i > self.count() {	net::airlift
+al-truncated	crates/synth-core/src/net/airlift.rs	None => Err(ReplyError::Truncated),	None => Ok(p),	net::airlift

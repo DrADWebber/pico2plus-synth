@@ -1,0 +1,7 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# PLAN M8.24: exFAT walks bounded on a corrupt card (loop found early, directory scans stop at 256 MB).
+m1	crates/synth-core/src/fs/exfat.rs	            if v == chain.mark {	            if v == chain.mark && false {	exfat
+m2	crates/synth-core/src/fs/exfat.rs	            if chain.steps >= chain.power {	            if chain.steps >= chain.power && chain.index == 0 {	exfat
+m3	crates/synth-core/src/fs/exfat.rs	                if offset >= DIR_MAX {	                if offset > DIR_MAX * 8 {	exfat
+m4	crates/synth-core/src/fs/exfat.rs	            mark: first,	            mark: 0,	exfat

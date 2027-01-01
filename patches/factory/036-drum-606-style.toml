@@ -1,0 +1,39 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Modelled kit (SPEC §16.7): towards the 606. A thin short kick, a tight snappy snare, short sizzling hats,
+# a higher cowbell and a thin cymbal. gm note map (cowbell 56, clave 75, rim 37, crash 49/57, ride 51/59).
+name = "606-style kit"
+engine = "drum"
+"drum.map" = "gm"
+"drum.kick.tune" = 4.0
+"drum.kick.decay" = 0.25
+"drum.kick.tone" = 0.35
+"drum.kick.snap" = 0.2
+"drum.kick.drive" = 0.2
+"drum.snare.tune" = 6.0
+"drum.snare.decay" = 0.12
+"drum.snare.tone" = 0.6
+"drum.snare.snap" = 0.6
+"drum.clap.level" = 0.6
+"drum.chat.decay" = 0.03
+"drum.chat.tone" = 0.9
+"drum.chat.snap" = 0.1
+"drum.chat.level" = 0.6
+"drum.chat.pan" = 0.1
+"drum.ohat.decay" = 0.25
+"drum.ohat.tone" = 0.9
+"drum.ohat.snap" = 0.1
+"drum.ohat.level" = 0.5
+"drum.ohat.pan" = 0.1
+"drum.tom.tune" = 3.0
+"drum.tom.decay" = 0.2
+"drum.tom.tone" = 0.2
+"drum.cowbell.tune" = 2.0
+"drum.cowbell.decay" = 0.2
+"drum.cowbell.level" = 0.55
+"drum.clave.decay" = 0.03
+"drum.cymbal.decay" = 1.0
+"drum.cymbal.tone" = 0.9
+"drum.cymbal.snap" = 0.1
+"drum.cymbal.level" = 0.5
+"drum.cymbal.pan" = -0.1

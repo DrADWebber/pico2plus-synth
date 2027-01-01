@@ -1,0 +1,28 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "synth-core"
+description = "Hardware-independent synthesizer core (no_std): DSP, voices, MIDI, patches, generators"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+libm = "0.2"
+postcard = { version = "1", default-features = false, features = ["heapless"] }
+serde = { version = "1", default-features = false, features = ["derive"] }
+heapless = { version = "0.9", default-features = false, features = ["serde"] }
+# MP3 decoding (PLAN M8.7, approved by the owner): no_std, allocation-free, forbid(unsafe), a port of
+# minimp3. Without its SIMD dependency (`wide`) and Layer I/II.
+nanomp3-core = { version = "0.2.0", default-features = false }
+# Inflate for files inside .zip / .tar.gz archives (PLAN M8.20, D-21, approved by the owner): its core
+# decompressor needs no allocator.
+miniz_oxide = { version = "0.8", default-features = false }
+
+[dev-dependencies]
+# The tests build deflate streams with miniz_oxide's compressor, which needs `alloc`.
+miniz_oxide = { version = "0.8", features = ["with-alloc"] }
+
+[lints]
+workspace = true

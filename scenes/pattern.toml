@@ -1,0 +1,39 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Pattern (PLAN M7.2): the sequencer plays a 4-track, 1-bar loop at 128 BPM for 4 bars.
+# Steps: x = note, X = accent, . = rest (spaces and | only for reading).
+seconds = 7.6
+
+[parts.1]
+patch = "patches/factory/033-drum-kit.toml"
+channel = 10
+
+[parts.2]
+patch = "patches/factory/001-sub-bass.toml"
+channel = 2
+
+[pattern]
+tempo = 128.0
+swing = 54
+
+[[pattern.tracks]]
+part = 1
+note = 36
+steps = "X... x... X... x..."
+
+[[pattern.tracks]]
+part = 1
+note = 39
+steps = ".... x... .... x..."
+
+[[pattern.tracks]]
+part = 1
+note = 42
+gate = 1
+steps = "x.xx x.xx x.xx x.xX"
+
+[[pattern.tracks]]
+part = 2
+note = 36
+gate = 3
+steps = "..x. ..x. ..x. ..xx"

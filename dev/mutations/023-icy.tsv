@@ -1,0 +1,29 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 023: ICY metadata demuxer. Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/023-icy.tsv 2>&1 | tail -1
+
+icy-title-max	crates/synth-core/src/net/icy.rs	pub const TITLE_MAX: usize = 128;	pub const TITLE_MAX: usize = 127;	net::icy
+icy-keep-less	crates/synth-core/src/net/icy.rs	pub const META_KEEP: usize = 512;	pub const META_KEEP: usize = 16;	net::icy
+icy-keep-more	crates/synth-core/src/net/icy.rs	pub const META_KEEP: usize = 512;	pub const META_KEEP: usize = 1024;	net::icy
+icy-first-interval	crates/synth-core/src/net/icy.rs	left: metaint,	left: metaint + 1,	net::icy
+icy-passthrough-flag	crates/synth-core/src/net/icy.rs	if self.metaint == 0 {	if self.metaint == 1 {	net::icy
+icy-passthrough-out	crates/synth-core/src/net/icy.rs	let n = input.len().min(out.len());	let n = input.len();	net::icy
+icy-audio-out-limit	crates/synth-core/src/net/icy.rs	.min(input.len() - i).min(out.len() - w);	.min(input.len() - i);	net::icy
+icy-empty-block-left	crates/synth-core/src/net/icy.rs	if blocks == 0 {\n                        self.left = self.metaint;\n	if blocks == 0 {\n	net::icy
+icy-block-size	crates/synth-core/src/net/icy.rs	self.left = blocks * 16;	self.left = blocks * 15;	net::icy
+icy-meta-len-reset	crates/synth-core/src/net/icy.rs	self.meta_len = 0;	self.meta_len += 0;	net::icy
+icy-keep-limit	crates/synth-core/src/net/icy.rs	let keep = n.min(META_KEEP - self.meta_len);	let keep = n;	net::icy
+icy-changed-always	crates/synth-core/src/net/icy.rs	&& t != self.title	&& true	net::icy
+icy-changed-flag	crates/synth-core/src/net/icy.rs	title_changed = true;	title_changed = false;	net::icy
+icy-left-after-meta	crates/synth-core/src/net/icy.rs	title_changed = true;\n                        }\n                        self.left = self.metaint;	title_changed = true;\n                        }\n                        self.left = self.metaint + 1;	net::icy
+icy-nul-cut	crates/synth-core/src/net/icy.rs	block.split(|&b| b == 0)	block.split(|&b| b == 1)	net::icy
+icy-key-offset	crates/synth-core/src/net/icy.rs	find(text, TITLE_KEY)? + TITLE_KEY.len()	find(text, TITLE_KEY)? + TITLE_KEY.len() - 1	net::icy
+icy-no-title-none	crates/synth-core/src/net/icy.rs	let start = find(text, TITLE_KEY)?	let start = find(text, TITLE_KEY).unwrap_or(0)	net::icy
+icy-end-at-quote	crates/synth-core/src/net/icy.rs	find(rest, b"';")	find(rest, b"'")	net::icy
+icy-strip-final-quote	crates/synth-core/src/net/icy.rs	None => rest.strip_suffix(b"'").unwrap_or(rest),	None => rest,	net::icy
+icy-latin1	crates/synth-core/src/net/icy.rs	value.iter().map(|&b| char::from(b))	value.iter().map(|_| '?')	net::icy
+icy-utf8-as-latin1	crates/synth-core/src/net/icy.rs	Ok(s) => push_chars(&mut title, s.chars()),	Ok(_) => push_chars(&mut title, value.iter().map(|&b| char::from(b))),	net::icy
+icy-control	crates/synth-core/src/net/icy.rs	c < ' '	c < '\r'	net::icy
+icy-del	crates/synth-core/src/net/icy.rs	c == '\u{7F}'	c == '\u{7E}'	net::icy
+icy-cut-continue	crates/synth-core/src/net/icy.rs	if title.push(c).is_err() {\n            break;	if title.push(c).is_err() {\n            continue;	net::icy

@@ -1,0 +1,16 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Reese Bass"
+engine = "sub"
+"voice.mode" = "mono"
+"osc2.level" = 1.0
+"osc2.fine" = 22.0
+"osc1.octave" = -1
+"osc2.octave" = -1
+"filter.cutoff" = 600.0
+"filter.resonance" = 0.2
+"matrix.1.source" = "lfo2"
+"matrix.1.dest" = "cutoff"
+"matrix.1.amount" = 0.08
+"lfo2.rate" = 0.4
+"env1.release" = 0.15

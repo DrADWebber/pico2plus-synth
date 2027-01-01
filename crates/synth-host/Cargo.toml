@@ -1,0 +1,19 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "synth-host"
+description = "PC tool for pico2plus-synth: render scenes to WAV, analyse, make firmware assets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+synth-core = { path = "../synth-core" }
+hound = "3.5"
+toml = "1"
+# SF3 samples (Ogg Vorbis): stb_vorbis ported to Rust, vendored with no_std changes (see its FRUITJAM.md).
+rustb-vorbis = { path = "../../vendor/rustb-vorbis" }
+
+[lints]
+workspace = true

@@ -1,0 +1,14 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Pimoroni Pico Audio Pack (HARDWARE.md 2): PCM5100A over I2S, no I2C; MUTE active low with a pull-up.
+# The [[pin]] claims (an array of tables; written inline to keep the file short).
+pin = [
+    { gpio = 9, function = "i2s.data" },
+    { gpio = 10, function = "i2s.bclk" },
+    { gpio = 11, function = "i2s.lrclk" },
+    { gpio = 22, function = "audio.mute" },
+]
+
+[audio]
+driver = "pcm5100a"
+pins = ["i2s.data", "i2s.bclk", "i2s.lrclk"]

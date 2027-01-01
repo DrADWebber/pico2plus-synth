@@ -1,0 +1,30 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 029: kit -> SF2 image writer. Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/029-image.tsv 2>&1 | tail -1
+
+img-pad	crates/synth-core/src/kit/image.rs	pub const PAD_FRAMES: u32 = 46;	pub const PAD_FRAMES: u32 = 45;	kit::image
+img-min-rate	crates/synth-core/src/kit/image.rs	pub const MIN_RATE: u32 = 8_000;	pub const MIN_RATE: u32 = 8_001;	kit::image
+img-cb-sign	crates/synth-core/src/kit/image.rs	clamp(-10.0 * level_db, 0.0, 240.0)	clamp(10.0 * level_db, 0.0, 240.0)	kit::image
+img-cb-round	crates/synth-core/src/kit/image.rs	libm::roundf(clamp(-10.0	libm::truncf(clamp(-10.0	kit::image
+img-pan-nan	crates/synth-core/src/kit/image.rs	        return 0;\n	        return -500;\n	kit::image
+img-pan-clamp	crates/synth-core/src/kit/image.rs	clamp(pan, -1.0, 1.0)	clamp(pan, -0.5, 1.0)	kit::image
+img-pan-round	crates/synth-core/src/kit/image.rs	libm::roundf(clamp(pan	libm::truncf(clamp(pan	kit::image
+img-tune-clamp	crates/synth-core/src/kit/image.rs	tune.clamp(-24, 24)	tune.clamp(-24, 30)	kit::image
+img-key-range	crates/synth-core/src/kit/image.rs	(op::KEY_RANGE as u16, key | key << 8),	(op::KEY_RANGE as u16, key | 127 << 8),	kit::image
+img-root-key	crates/synth-core/src/kit/image.rs	(op::ROOT_KEY as u16, key),	(op::ROOT_KEY as u16, 60),	kit::image
+img-class	crates/synth-core/src/kit/image.rs	(op::EXCLUSIVE_CLASS as u16, e.role.choke_group()),	(op::EXCLUSIVE_CLASS as u16, 0),	kit::image
+img-kept	crates/synth-core/src/kit/image.rs	g.0 != op::EXCLUSIVE_CLASS as u16 || g.1 != 0	true	kit::image
+img-inam-len	crates/synth-core/src/kit/image.rs	let inam = (name.len() + 2) & !1;	let inam = (name.len() + 1) & !1;	kit::image
+img-head-fill	crates/synth-core/src/kit/image.rs	head.fill(0);	let _ = &head;	kit::image
+img-pad-fill	crates/synth-core/src/kit/image.rs	pad.fill(0);	let _ = &pad;	kit::image
+img-frames	crates/synth-core/src/kit/image.rs	self.frames = e.end + PAD_FRAMES;	self.frames = e.end;	kit::image
+img-role-twice	crates/synth-core/src/kit/image.rs	.any(|e| e.role == role)	.any(|e| e.role == role && false)	kit::image
+img-open-twice	crates/synth-core/src/kit/image.rs	if self.open.is_some() {\n            return Err(ImageError::Order);\n        }\n        if self.entries	if self.entries	kit::image
+img-finish-room	crates/synth-core/src/kit/image.rs	if end > self.out.len() {	if end > self.out.len() + 1 {	kit::image
+img-eop-bag	crates/synth-core/src/kit/image.rs	c.u16(1);\n        c.bytes(&[0; 12]);	c.u16(2);\n        c.bytes(&[0; 12]);	kit::image
+img-sample-id	crates/synth-core/src/kit/image.rs	zone_gens(e, i as u16)	zone_gens(e, 0)	kit::image
+img-rate	crates/synth-core/src/kit/image.rs	c.u32(e.rate);	c.u32(44_100);	kit::image
+img-pitch	crates/synth-core/src/kit/image.rs	c.bytes(&[e.role.key(), 0]);	c.bytes(&[60, 0]);	kit::image
+img-riff-size	crates/synth-core/src/kit/image.rs	put32(out, 4, (end - 8) as u32)?;	put32(out, 4, end as u32)?;	kit::image
+img-smpl-size	crates/synth-core/src/kit/image.rs	put32(out, data - 4, smpl as u32)?;	put32(out, data - 4, (smpl - 2) as u32)?;	kit::image

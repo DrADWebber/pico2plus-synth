@@ -1,0 +1,25 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 032b: drum grid editor, the screen (Grid::draw in ui/drumgrid.rs). Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/032b-grid-screen.tsv 2>&1 | tail -1
+
+scr-step-col	crates/synth-core/src/ui/drumgrid.rs	pub const STEP_COL: usize = 10;	pub const STEP_COL: usize = 9;	ui::drumgrid
+scr-detail-row	crates/synth-core/src/ui/drumgrid.rs	pub const DETAIL_ROW: usize = ROWS - 1;	pub const DETAIL_ROW: usize = ROWS - 2;	ui::drumgrid
+scr-clear	crates/synth-core/src/ui/drumgrid.rs	        screen.clear();	        screen.set_colour(0, NORMAL);	ui::drumgrid
+scr-kit-cut	crates/synth-core/src/ui/drumgrid.rs	cut(status.kit.as_bytes(), 22)	cut(status.kit.as_bytes(), 23)	ui::drumgrid
+scr-name-cut	crates/synth-core/src/ui/drumgrid.rs	cut(self.info.name.as_bytes(), 16)	cut(self.info.name.as_bytes(), 17)	ui::drumgrid
+scr-number-col	crates/synth-core/src/ui/drumgrid.rs	screen.put(HEADER_ROW, 24 + n, line.as_bytes());	screen.put(HEADER_ROW, 25 + n, line.as_bytes());	ui::drumgrid
+scr-stopped	crates/synth-core/src/ui/drumgrid.rs	"  stopped"	"stopped"	ui::drumgrid
+scr-bpm-width	crates/synth-core/src/ui/drumgrid.rs	"{:>3} BPM  swing {}%  {}"	"{} BPM  swing {}%  {}"	ui::drumgrid
+scr-beat-len	crates/synth-core/src/ui/drumgrid.rs	            if i >= len {\n                break;\n            }\n            line.clear();	            if i > len {\n                break;\n            }\n            line.clear();	ui::drumgrid
+scr-beat-number	crates/synth-core/src/ui/drumgrid.rs	let _ = write!(line, "{}", i / per_beat + 1);	let _ = write!(line, "{}", i / per_beat);	ui::drumgrid
+scr-per-beat	crates/synth-core/src/ui/drumgrid.rs	(ticks / div.ticks()).max(1) as usize	(ticks / STEP_TICKS).max(1) as usize	ui::drumgrid
+scr-grey	crates/synth-core/src/ui/drumgrid.rs	screen.set_colour(row, GREY);	screen.set_colour(row, NORMAL);	ui::drumgrid
+scr-solo-mark	crates/synth-core/src/ui/drumgrid.rs	screen.put(row, 0, b"S");	screen.put(row, 0, b"M");	ui::drumgrid
+scr-step-len	crates/synth-core/src/ui/drumgrid.rs	                if i >= len {\n                    break;	                if i > len {\n                    break;	ui::drumgrid
+scr-page-col	crates/synth-core/src/ui/drumgrid.rs	let col = STEP_COL + 4 * (self.step - first);	let col = STEP_COL + 4 * self.step;	ui::drumgrid
+scr-bracket	crates/synth-core/src/ui/drumgrid.rs	screen.put(row, col + 1, b"]");	screen.put(row, col + 2, b"]");	ui::drumgrid
+scr-tie	crates/synth-core/src/ui/drumgrid.rs	{ "tie" } else { "rest" }	{ "rest" } else { "tie" }	ui::drumgrid
+scr-ratchet	crates/synth-core/src/ui/drumgrid.rs	                s.ratchet(),	                s.flags & RATCHET_MASK,	ui::drumgrid
+scr-steps-col	crates/synth-core/src/ui/drumgrid.rs	screen.put(DETAIL_ROW, 61, line.as_bytes());	screen.put(DETAIL_ROW, 60, line.as_bytes());	ui::drumgrid
+scr-steps-align	crates/synth-core/src/ui/drumgrid.rs	"steps {:<2}  /{}"	"steps {:>2}  /{}"	ui::drumgrid

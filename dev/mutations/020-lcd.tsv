@@ -1,0 +1,22 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 020: the ST7567 framebuffer and text grid (ui/lcd.rs as the task gives it). Every line must be killed.
+# Run: dev/mutate.sh dev/mutations/020-lcd.tsv
+
+lcd-bit-order	crates/synth-core/src/ui/lcd.rs	let bit = 1u8 << (y % 8);	let bit = 0x80u8 >> (y % 8);	ui::lcd
+lcd-page-of-y	crates/synth-core/src/ui/lcd.rs	let byte = &mut self.pages[y / 8][x];	let byte = &mut self.pages[y % 8][x];	ui::lcd
+lcd-clear-toggles	crates/synth-core/src/ui/lcd.rs	*byte &= !bit;	*byte ^= bit;	ui::lcd
+lcd-set-bounds	crates/synth-core/src/ui/lcd.rs	if x >= WIDTH || y >= HEIGHT {	if x > WIDTH || y >= HEIGHT {	ui::lcd
+lcd-read-bounds	crates/synth-core/src/ui/lcd.rs	x < WIDTH && y < HEIGHT && self.pages	x <= WIDTH && y < HEIGHT && self.pages	ui::lcd
+lcd-left-margin	crates/synth-core/src/ui/lcd.rs	pub const LEFT: usize = 1;	pub const LEFT: usize = 0;	ui::lcd
+lcd-cell-width	crates/synth-core/src/ui/lcd.rs	pub const CELL_W: usize = 6;	pub const CELL_W: usize = 5;	ui::lcd
+lcd-blank-column	crates/synth-core/src/ui/lcd.rs	g.get(i).copied().unwrap_or(0x00)	g.get(i).copied().unwrap_or(0xFF)	ui::lcd
+lcd-inverse-fill	crates/synth-core/src/ui/lcd.rs	let fill = if c & INVERSE != 0 { 0xFF } else { 0x00 };	let fill = if c & INVERSE != 0 { 0x7F } else { 0x00 };	ui::lcd
+lcd-inverse-bit-kept	crates/synth-core/src/ui/lcd.rs	let g = glyph(c & !INVERSE);	let g = glyph(c);	ui::lcd
+lcd-glyph-range	crates/synth-core/src/ui/lcd.rs	let c = if (0x20..=0x7E).contains(&c) { c } else { b'?' };	let c = if (0x20..=0x7F).contains(&c) { c } else { b'?' };	ui::lcd
+lcd-glyph-offset	crates/synth-core/src/ui/lcd.rs	let i = usize::from(c - 0x20) * 5;	let i = usize::from(c - 0x1F) * 5;	ui::lcd
+lcd-put-cut	crates/synth-core/src/ui/lcd.rs	let n = text.len().min(COLS - col);	let n = text.len().min(COLS - col - 1);	ui::lcd
+lcd-window-row	crates/synth-core/src/ui/lcd.rs	.get(top + row)	.get(top + row + 1)	ui::lcd
+lcd-window-col	crates/synth-core/src/ui/lcd.rs	.get(left + col)	.get(left + col + 1)	ui::lcd
+lcd-page-mask	crates/synth-core/src/ui/lcd.rs	[0xE0, 0xB0 | (p & 0x07), 0x00, 0x10]	[0xE0, 0xB0 | (p & 0x0F), 0x00, 0x10]	ui::lcd
+lcd-contrast	crates/synth-core/src/ui/lcd.rs	0x1E, // contrast 30	0x1F, // contrast 30	ui::lcd

@@ -1,0 +1,30 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 033b: typed AirLift (nina-fw) commands. Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/033b-airlift-cmd.tsv 2>&1 | tail -1
+
+ac-passphrase	crates/synth-core/src/net/airlift_cmd.rs	pub const SET_PASSPHRASE: u8 = 0x11;	pub const SET_PASSPHRASE: u8 = 0x10;	net::airlift
+ac-ipaddr	crates/synth-core/src/net/airlift_cmd.rs	pub const GET_IPADDR: u8 = 0x21;	pub const GET_IPADDR: u8 = 0x22;	net::airlift
+ac-scan	crates/synth-core/src/net/airlift_cmd.rs	pub const SCAN_NETWORKS: u8 = 0x27;	pub const SCAN_NETWORKS: u8 = 0x26;	net::airlift
+ac-server	crates/synth-core/src/net/airlift_cmd.rs	pub const START_SERVER_TCP: u8 = 0x28;	pub const START_SERVER_TCP: u8 = 0x29;	net::airlift
+ac-client	crates/synth-core/src/net/airlift_cmd.rs	pub const START_CLIENT_TCP: u8 = 0x2D;	pub const START_CLIENT_TCP: u8 = 0x2C;	net::airlift
+ac-socket	crates/synth-core/src/net/airlift_cmd.rs	pub const GET_SOCKET: u8 = 0x3F;	pub const GET_SOCKET: u8 = 0x3E;	net::airlift
+ac-remote	crates/synth-core/src/net/airlift_cmd.rs	pub const GET_REMOTE_DATA: u8 = 0x3A;	pub const GET_REMOTE_DATA: u8 = 0x3B;	net::airlift
+ac-databuf	crates/synth-core/src/net/airlift_cmd.rs	pub const GET_DATABUF_TCP: u8 = 0x45;	pub const GET_DATABUF_TCP: u8 = 0x44;	net::airlift
+ac-insert	crates/synth-core/src/net/airlift_cmd.rs	pub const INSERT_DATABUF: u8 = 0x46;	pub const INSERT_DATABUF: u8 = 0x44;	net::airlift
+ac-max-ssid	crates/synth-core/src/net/airlift_cmd.rs	pub const MAX_SSID: usize = 32;	pub const MAX_SSID: usize = 31;	net::airlift
+ac-max-pass	crates/synth-core/src/net/airlift_cmd.rs	pub const MAX_PASSPHRASE: usize = 64;	pub const MAX_PASSPHRASE: usize = 63;	net::airlift
+ac-max-read	crates/synth-core/src/net/airlift_cmd.rs	pub const MAX_READ: u16 = 4086;	pub const MAX_READ: u16 = 4092;	net::airlift
+ac-mode-udp	crates/synth-core/src/net/airlift_cmd.rs	Udp = 1,	Udp = 2,	net::airlift
+ac-read-width	crates/synth-core/src/net/airlift_cmd.rs	Request::Read { .. } => LenWidth::Word,	Request::Read { .. } => LenWidth::Byte,	net::airlift
+ac-ip-dummy	crates/synth-core/src/net/airlift_cmd.rs	write_request(buf, cmd, &[&[0xFF]], byte)	write_request(buf, cmd, &[], byte)	net::airlift
+ac-ssid-limit	crates/synth-core/src/net/airlift_cmd.rs	if ssid.len() > MAX_SSID ||	if ssid.len() > MAX_PASSPHRASE ||	net::airlift
+ac-connect-port	crates/synth-core/src/net/airlift_cmd.rs	&[&ip, &port.to_be_bytes(),	&[&ip, &port.to_le_bytes(),	net::airlift
+ac-read-order	crates/synth-core/src/net/airlift_cmd.rs	let max = max.min(MAX_READ).to_le_bytes();	let max = max.min(MAX_READ).to_be_bytes();	net::airlift
+ac-read-clamp	crates/synth-core/src/net/airlift_cmd.rs	let max = max.min(MAX_READ).to_le_bytes();	let max = max.to_le_bytes();	net::airlift
+ac-multicast-mode	crates/synth-core/src/net/airlift_cmd.rs	&[socket], &[3]], byte)	&[socket], &[1]], byte)	net::airlift
+ac-ok-empty	crates/synth-core/src/net/airlift_cmd.rs	return Some(false);	return Some(true);	net::airlift
+ac-u8-count	crates/synth-core/src/net/airlift_cmd.rs	[b] if r.count() == 1 => Some(*b),	[b] => Some(*b),	net::airlift
+ac-u16-order	crates/synth-core/src/net/airlift_cmd.rs	Some(u16::from_le_bytes([*lo, *hi]))	Some(u16::from_be_bytes([*lo, *hi]))	net::airlift
+ac-remote-port	crates/synth-core/src/net/airlift_cmd.rs	u16::from_be_bytes(port)	u16::from_le_bytes(port)	net::airlift
+ac-version-nul	crates/synth-core/src/net/airlift_cmd.rs	v.split(|&b| b == 0)	v.split(|&b| b == 1)	net::airlift

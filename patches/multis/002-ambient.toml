@@ -1,0 +1,28 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Ambient"
+
+[parts.1]
+patch = "032-wt-evolving-pad"
+"part.channel" = 1
+"part.send_reverb" = 0.7
+
+[parts.2]
+patch = "030-fm-glass-pad"
+"part.channel" = 2
+"part.send_reverb" = 0.6
+"part.send_chorus" = 0.5
+
+[parts.3]
+patch = "010-fm-bell"
+"part.channel" = 3
+"part.send_delay" = 0.5
+"part.send_reverb" = 0.5
+
+[settings]
+"master.tempo" = 80.0
+"delay.sync" = "1/4."
+"delay.feedback" = 0.55
+"delay.pingpong" = true
+"reverb.size" = 1.0
+"reverb.decay" = 6.0

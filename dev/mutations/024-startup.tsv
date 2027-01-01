@@ -1,0 +1,20 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# PLAN M8.24: the start-up choice (startup.rs) and Settings::parse_into (config.rs).
+m1	crates/synth-core/src/startup.rs	contains_ignore_case(name, "generaluser")	contains_ignore_case(name, "generaluser-gs")	startup
+m2	crates/synth-core/src/startup.rs	} else if sf3 {\n        2	} else if sf3 {\n        1	startup
+m3	crates/synth-core/src/startup.rs	    let whole = !f.sf3 && f.size <= room.whole;	    let whole = f.size <= room.whole;	startup
+m4	crates/synth-core/src/startup.rs	f.size <= room.whole	f.size < room.whole	startup
+m5	crates/synth-core/src/startup.rs	f.image <= room.image && f.samples <= room.samples	f.image <= room.image	startup
+m6	crates/synth-core/src/startup.rs	f.presets >= GM_PRESETS && fits(f, room)	fits(f, room)	startup
+m7	crates/synth-core/src/startup.rs	    whole || cut	    whole && cut	startup
+m8	crates/synth-core/src/startup.rs	.take(FONTS_MAX)	.take(FONTS_MAX + 4)	startup
+m9	crates/synth-core/src/startup.rs	            if before(name, names.get(prev).copied().unwrap_or("")) {	            if false && before(name, names.get(prev).copied().unwrap_or("")) {	startup
+m10	crates/synth-core/src/startup.rs	    la.lt(lb)	    lb.lt(la)	startup
+m11	crates/synth-core/src/startup.rs	        Source::GenFont | Source::LiveFont if st.font.is_empty() => FontWant::Search,	        Source::GenFont if st.font.is_empty() => FontWant::Search,	startup
+m12	crates/synth-core/src/startup.rs	        Source::GenFont if !font_loaded => Source::GenEngines,	        Source::GenFont if false => Source::GenEngines,	startup
+m13	crates/synth-core/src/startup.rs	        Source::LiveFont if !font_loaded => Source::LiveEngines,	        Source::LiveFont if false => Source::LiveEngines,	startup
+m14	crates/synth-core/src/startup.rs	            None => (None, Some("start: unknown style: the generator's own instead")),	            None => (None, None),	startup
+m15	crates/synth-core/src/startup.rs	s.key().eq_ignore_ascii_case(&st.style)	s.key() == st.style.as_str()	startup
+m16	crates/synth-core/src/config.rs	        self.start = None;\n	\n	parse_into
+m17	crates/synth-core/src/config.rs	        self.radio.clear();\n        self.morse_wpm	        self.morse_wpm	parse_into

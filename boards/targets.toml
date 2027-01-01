@@ -1,0 +1,26 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Every target `synth-host board <target>` knows (SPEC §15.1). A target is a board plus shields; `mods` are hardware
+# changes that resolve pin clashes ("<owner>: GP<n> cut" or "<owner>: GP<n> input"); `needs` are features that need
+# PSRAM (soundfont, mp3, archives).
+
+[[target]]
+name = "fruitjam"
+board = "fruitjam"
+shields = []
+mods = []
+needs = ["soundfont", "mp3", "archives"]
+
+[[target]]
+name = "pico-plus2-w-audio-gfx"
+board = "pico-plus2-w"
+shields = ["pico-omnibus", "pico-audio-pack", "pico-gfx-pack"]
+mods = ["pico-gfx-pack: GP9 cut", "pico-audio-pack: GP22 input"]
+needs = ["mp3"]
+
+[[target]]
+name = "pico-plus2-audio-gfx"
+board = "pico-plus2"
+shields = ["pico-omnibus", "pico-audio-pack", "pico-gfx-pack"]
+mods = ["pico-gfx-pack: GP9 cut", "pico-audio-pack: GP22 input"]
+needs = []

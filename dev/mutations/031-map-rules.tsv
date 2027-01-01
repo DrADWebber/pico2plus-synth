@@ -1,0 +1,20 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 031: two mapping-rule fixes in kit/map.rs (variants sort after plain names; agogo before bell). Every line
+# must be killed by the tests the task asks for. Run: dev/mutate.sh dev/mutations/031-map-rules.tsv 2>&1 | tail -1
+
+map31-rules-agogo-cowbell	crates/synth-core/src/kit/map.rs	rule(one(Role::Perc), &["agogo"], &[]),	rule(one(Role::Cowbell), &["agogo"], &[]),	kit::map
+map31-rules-agogo-word	crates/synth-core/src/kit/map.rs	rule(one(Role::Perc), &["agogo"], &[]),	rule(one(Role::Perc), &["agogo2"], &[]),	kit::map
+map31-rules-cowbel	crates/synth-core/src/kit/map.rs	"cowbell", "cowbel", "cow",	"cowbell", "cow",	kit::map
+map31-variants-od	crates/synth-core/src/kit/map.rs	"od",	"o",	kit::map
+map31-variants-overdrive	crates/synth-core/src/kit/map.rs	"od",\n    "overdrive",	"od",\n    "overdriven",	kit::map
+map31-variants-dist	crates/synth-core/src/kit/map.rs	"dist",	"dst",	kit::map
+map31-variants-distorted	crates/synth-core/src/kit/map.rs	"distorted",	"distort",	kit::map
+map31-variants-gated	crates/synth-core/src/kit/map.rs	"distorted",\n    "gated",	"distorted",\n    "gate",	kit::map
+map31-variants-reverse	crates/synth-core/src/kit/map.rs	"reverse",	"reverb",	kit::map
+map31-variants-fx	crates/synth-core/src/kit/map.rs	"fx",	"fxs",	kit::map
+map31-variant-off	crates/synth-core/src/kit/map.rs	let variant = has(rest, &VARIANTS);	let variant = false;	kit::map
+map31-variant-all-tokens	crates/synth-core/src/kit/map.rs	let variant = has(rest, &VARIANTS);	let variant = has(&t, &VARIANTS);	kit::map
+map31-variant-negated	crates/synth-core/src/kit/map.rs	Some((to, lead > 0, variant, number))	Some((to, lead > 0, !variant, number))	kit::map
+map31-sort-variant-first	crates/synth-core/src/kit/map.rs	(c.to, c.generic, c.variant, c.number, c.file)	(c.to, c.variant, c.generic, c.number, c.file)	kit::map
+map31-sort-variant-after-number	crates/synth-core/src/kit/map.rs	(c.to, c.generic, c.variant, c.number, c.file)	(c.to, c.generic, c.number, c.variant, c.file)	kit::map

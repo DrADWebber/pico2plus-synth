@@ -1,0 +1,15 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Arp Keys"
+engine = "wavetable"
+"wt.osc1.table" = "resonant"
+"matrix.1.source" = "env3"
+"matrix.1.dest" = "wt.pos1"
+"matrix.1.amount" = 0.7
+"env3.attack" = 0.001
+"env3.decay" = 0.25
+"env3.sustain" = 0.0
+"env1.attack" = 0.001
+"env1.decay" = 0.35
+"env1.sustain" = 0.0
+"env1.release" = 0.2

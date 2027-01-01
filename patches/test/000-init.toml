@@ -1,0 +1,6 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# The plain starting patch used by tests and scenes/smoke.toml.
+name = "Init"
+"env1.attack" = 0.01
+"env1.release" = 0.3

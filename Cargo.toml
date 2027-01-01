@@ -1,0 +1,21 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[workspace]
+resolver = "3"
+members = ["crates/synth-core", "crates/synth-host"]
+# firmware/ is built separately; vendor/rustb-vorbis (the Ogg Vorbis decoder for SF3, see its FRUITJAM.md) is a
+# path dependency, not a member: it keeps its own lints.
+# firmware/ is built separately for the RP2350 target (see firmware/README.md and dev/check.sh).
+exclude = ["firmware", "vendor/rustb-vorbis"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+debug = true

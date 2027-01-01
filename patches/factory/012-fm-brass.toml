@@ -1,0 +1,18 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "FM Brass"
+engine = "fm"
+"fm.algorithm" = "2"
+"fm.op1.attack" = 0.05
+"fm.op2.ratio" = 1.0
+"fm.op2.level" = 0.4
+"fm.op2.attack" = 0.08
+"fm.op2.decay" = 0.6
+"fm.op2.sustain" = 0.6
+"fm.op3.ratio" = 1.0
+"fm.op3.level" = 0.15
+"fm.op4.ratio" = 2.0
+"fm.op4.level" = 0.1
+"fm.feedback" = 0.3
+"env1.sustain" = 1.0
+"env1.release" = 0.3

@@ -1,0 +1,30 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 028: kit mapping by name (kit/map.rs). Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/028-map.tsv 2>&1 | tail -1
+
+map-alts-max	crates/synth-core/src/kit/map.rs	pub const ALTS_MAX: usize = 4;	pub const ALTS_MAX: usize = 3;	kit::map
+map-unmapped-max	crates/synth-core/src/kit/map.rs	pub const UNMAPPED_MAX: usize = 32;	pub const UNMAPPED_MAX: usize = 31;	kit::map
+map-files-max	crates/synth-core/src/kit/map.rs	pub const FILES_MAX: usize = 640;	pub const FILES_MAX: usize = 641;	kit::map
+map-digits-split	crates/synth-core/src/kit/map.rs	(Some(Kind::Digit), Kind::Digit) => false,	(Some(Kind::Digit), Kind::Digit) => true,	kit::map
+map-camel	crates/synth-core/src/kit/map.rs	(Some(Kind::Lower), Kind::Upper) => true,	(Some(Kind::Lower), Kind::Upper) => false,	kit::map
+map-acronym	crates/synth-core/src/kit/map.rs	(Some(Kind::Upper), Kind::Upper) => next == Some(Kind::Lower),	(Some(Kind::Upper), Kind::Upper) => false,	kit::map
+map-sep-skipped	crates/synth-core/src/kit/map.rs	start = if here == Kind::Sep { i + 1 } else { i };	start = i;	kit::map
+map-case	crates/synth-core/src/kit/map.rs	tokens.iter().any(|t| words.iter().any(|w| t.eq_ignore_ascii_case(w)))	tokens.iter().any(|t| words.iter().any(|w| t == w))	kit::map
+map-with-and	crates/synth-core/src/kit/map.rs	.find(|r| has(tokens, r.any) && (r.with.is_empty() || has(tokens, r.with)))	.find(|r| has(tokens, r.any) && (r.with.is_empty() && has(tokens, r.with)))	kit::map
+map-singular-3	crates/synth-core/src/kit/map.rs	if t.len() > 2 && (t.ends_with	if t.len() > 3 && (t.ends_with	kit::map
+map-last-folder	crates/synth-core/src/kit/map.rs	let folder = folder.rsplit_once('/').map_or(folder, |(_, f)| f);	let folder = folder.split_once('/').map_or(folder, |(f, _)| f);	kit::map
+map-lead-step	crates/synth-core/src/kit/map.rs	        lead += 1;\n    }	        lead += 2;\n    }	kit::map
+map-prefixed	crates/synth-core/src/kit/map.rs	Some((to, lead > 0, number))	Some((to, lead > 1, number))	kit::map
+map-last-number	crates/synth-core/src/kit/map.rs	.rev()\n        .find(|w| w.bytes()	.find(|w| w.bytes()	kit::map
+map-sort-order	crates/synth-core/src/kit/map.rs	cands.sort_unstable_by_key(|c| (c.to, c.generic, c.number, c.file));	cands.sort_unstable_by_key(|c| (c.to, c.number, c.generic, c.file));	kit::map
+map-alts-first	crates/synth-core/src/kit/map.rs	} else if let Some(r) = roles.first() {	} else if let Some(r) = roles.last() {	kit::map
+map-file-max	crates/synth-core/src/kit/map.rs	if path.len() > FILE_MAX {	if path.len() >= FILE_MAX {	kit::map
+map-clear-first	crates/synth-core/src/kit/map.rs	        self.clear();\n        for c in machine.chars() {	        for c in machine.chars() {	kit::map
+map-families	crates/synth-core/src/kit/map.rs	match FAMILIES.get(i.wrapping_sub(ROLES)) {	match FAMILIES.get(i.wrapping_sub(ROLES + 1)) {	kit::map
+map-tom-order	crates/synth-core/src/kit/map.rs	&[Role::TomHi, Role::TomMid, Role::TomLo],	&[Role::TomLo, Role::TomMid, Role::TomHi],	kit::map
+map-hat-p	crates/synth-core/src/kit/map.rs	rule(one(Role::HatP), &["hat"], &["p"]),	rule(one(Role::HatC), &["hat"], &["p"]),	kit::map
+map-rim-before-snare	crates/synth-core/src/kit/map.rs	    rule(one(Role::Rim), &["rim", "rimshot", "side", "sidestick", "rs"], &[]),\n    rule(SNARES, &["snare", "snaredrum", "sd"], &[]),	    rule(SNARES, &["snare", "snaredrum", "sd"], &[]),\n    rule(one(Role::Rim), &["rim", "rimshot", "side", "sidestick", "rs"], &[]),	kit::map
+map-bass-drum	crates/synth-core/src/kit/map.rs	rule(KICKS, &["bass"], &["drum"]),	rule(KICKS, &["bass"], &[]),	kit::map
+map-tom-family	crates/synth-core/src/kit/map.rs	rule(TOMS, &["tom"], &[]),	rule(one(Role::TomLo), &["tom"], &[]),	kit::map
+map-conga-family	crates/synth-core/src/kit/map.rs	rule(CONGAS, &["conga"], &[]),	rule(one(Role::Perc), &["conga"], &[]),	kit::map

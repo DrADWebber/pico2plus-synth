@@ -1,0 +1,21 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 019: bugs planted in the board checker (crates/synth-host/src/board.rs, given verbatim in the task). Every line
+# must be killed by the task's tests. Run: dev/mutate.sh dev/mutations/019-board.tsv
+
+shared-none-counts	crates/synth-host/src/board.rs	let same_bus = a.shared.is_some() && a.shared == b.shared;	let same_bus = a.shared == b.shared;	host:board::tests
+input-one-side	crates/synth-host/src/board.rs	&& !a.input_only && !b.input_only	&& !a.input_only	host:board::tests
+cut-still-live	crates/synth-host/src/board.rs	let live: Vec<&Claim> = claims.iter().filter(|c| !c.cut).collect();	let live: Vec<&Claim> = claims.iter().collect();	host:board::tests
+cut-is-input	crates/synth-host/src/board.rs	            c.cut = true;	            c.input_only = true;	host:board::tests
+rp2350a-30	crates/synth-host/src/board.rs	"rp2350a" => Some(29),	"rp2350a" => Some(30),	host:board::tests
+gpio-max-off	crates/synth-host/src/board.rs	.filter(|c| c.gpio > max)	.filter(|c| c.gpio >= max)	host:board::tests
+two-audio-ok	crates/synth-host/src/board.rs	if found.len() > 1 {	if found.len() > 2 {	host:board::tests
+usb-host-ignored	crates/synth-host/src/board.rs	if buttons.is_empty() && !usb_host {	if buttons.is_empty() {	host:board::tests
+psram-check	crates/synth-host/src/board.rs	} else if board.psram_mb == 0 {	} else if board.psram_mb == 1 {	host:board::tests
+flash-reserve	crates/synth-host/src/board.rs	(m.flash_mb - 2) * 1024	m.flash_mb * 1024	host:board::tests
+psram-bss-size	crates/synth-host/src/board.rs	m.psram_mb * 1024 * 1024 - 64 * 1024;	m.psram_mb * 1024 * 1024 - 32 * 1024;	host:board::tests
+caps-keep-cut	crates/synth-host/src/board.rs	.filter(|cap| !cap.pins.iter().any(|f| is_cut(&cap.owner, f)))	.filter(|cap| cap.section != "x")	host:board::tests
+pins-unsorted	crates/synth-host/src/board.rs	    pins.sort_by(|a, b| (a.1, &a.0).cmp(&(b.1, &b.0)));\n	\n	host:board::tests
+psram-feature	crates/synth-host/src/board.rs	    if m.psram_mb > 0 {\n        f.push("psram".to_string());	    if m.psram_mb == 0 || m.psram_mb > 0 {\n        f.push("psram".to_string());	host:board::tests
+mod-any-owner	crates/synth-host/src/board.rs	    if !owners.contains(&owner) {	    if owners.is_empty() {	host:board::tests
+same-name-same-pin	crates/synth-host/src/board.rs	Some((_, g)) if *g != c.gpio =>	Some((_, g)) if *g == c.gpio =>	host:board::tests

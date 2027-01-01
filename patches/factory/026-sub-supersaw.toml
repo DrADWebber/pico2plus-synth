@@ -1,0 +1,12 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Supersaw"
+engine = "sub"
+"osc2.level" = 1.0
+"osc1.fine" = -14.0
+"osc2.fine" = 14.0
+"sub.level" = 0.3
+"filter.cutoff" = 7000.0
+"env1.attack" = 0.01
+"env1.sustain" = 0.9
+"env1.release" = 0.5

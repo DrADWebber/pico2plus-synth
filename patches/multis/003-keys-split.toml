@@ -1,0 +1,19 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Keys Split"
+
+[parts.1]
+patch = "011-fm-bass"
+"part.channel" = 1
+"part.key_high" = 54
+
+[parts.2]
+patch = "009-fm-epiano"
+"part.channel" = 1
+"part.key_low" = 55
+"part.send_chorus" = 0.3
+"part.send_reverb" = 0.25
+
+[settings]
+"chorus.rate" = 0.4
+"reverb.decay" = 1.5

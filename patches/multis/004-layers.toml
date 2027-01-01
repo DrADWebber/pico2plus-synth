@@ -1,0 +1,19 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Layered Lead"
+
+[parts.1]
+patch = "002-sub-lead"
+"part.channel" = 1
+"part.send_delay" = 0.3
+
+[parts.2]
+patch = "017-wt-morph-lead"
+"part.channel" = 1
+"part.volume" = 0.6
+"part.transpose" = 12
+"part.send_reverb" = 0.3
+
+[settings]
+"delay.time" = 300.0
+"delay.feedback" = 0.3

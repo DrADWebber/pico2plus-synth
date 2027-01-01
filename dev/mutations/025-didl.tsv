@@ -1,0 +1,33 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 025: the DIDL-Lite reader. Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/025-didl.tsv 2>&1 | tail -1
+
+didl-quote-close	crates/synth-core/src/net/didl.rs	} else if q == b {	} else if q == b && b == b'"' {	net::didl
+didl-gt-in-quotes	crates/synth-core/src/net/didl.rs	if q == 0 && b == b'>' {	if b == b'>' {	net::didl
+didl-comment-two-dashes	crates/synth-core/src/net/didl.rs	b == b'>' && dashes >= 2	b == b'>' && dashes >= 1	net::didl
+didl-comment-count	crates/synth-core/src/net/didl.rs	State::Comment(dashes.saturating_add(1))	State::Comment(1)	net::didl
+didl-text-depth	crates/synth-core/src/net/didl.rs	self.field != Field::None && self.depth == 2 && self.text.push(b)	self.field != Field::None && self.text.push(b)	net::didl
+didl-text-full	crates/synth-core/src/net/didl.rs	self.text_full = true;	self.text_full = false;	net::didl
+didl-self-closing	crates/synth-core/src/net/didl.rs	tag.last() == Some(&b'/')	tag.last() == Some(&b'?')	net::didl
+didl-res-depth	crates/synth-core/src/net/didl.rs	if self.depth == 1 && name == b"res" {	if name == b"res" {	net::didl
+didl-field-end-depth	crates/synth-core/src/net/didl.rs	if d == 2 {	if d >= 2 {	net::didl
+didl-id-max	crates/synth-core/src/net/didl.rs	let id_fits = decode(attr(tag, b"id").unwrap_or(b""), &mut scratch) && scratch.len() <= ID_MAX;	let id_fits = decode(attr(tag, b"id").unwrap_or(b""), &mut scratch) && scratch.len() < ID_MAX;	net::didl
+didl-parent-bad	crates/synth-core/src/net/didl.rs	self.bad = !id_fits || !parent_fits;	self.bad = !id_fits && !parent_fits;	net::didl
+didl-child-trim	crates/synth-core/src/net/didl.rs	parse_u32(xml_trim(v))	parse_u32(v)	net::didl
+didl-bad-skips	crates/synth-core/src/net/didl.rs	if self.bad { None } else { Some(entry) }	Some(entry)	net::didl
+didl-http-get	crates/synth-core/src/net/didl.rs	self.res_http_get = parts.next() == Some(b"http-get");	self.res_http_get = parts.next().is_some();	net::didl
+didl-mime-field	crates/synth-core/src/net/didl.rs	parts.nth(1).unwrap_or(b"")	parts.nth(0).unwrap_or(b"")	net::didl
+didl-url-raw-full	crates/synth-core/src/net/didl.rs	let fits = !self.text_full && 	let fits = 	net::didl
+didl-url-trim	crates/synth-core/src/net/didl.rs	decode(xml_trim(&self.text), &mut url)	decode(&self.text, &mut url)	net::didl
+didl-mpeg-case	crates/synth-core/src/net/didl.rs	self.res_mime.eq_ignore_ascii_case("audio/mpeg")	self.res_mime == "audio/mpeg"	net::didl
+didl-http-scheme	crates/synth-core/src/net/didl.rs	mp3 && url.starts_with(b"http://")	mp3 && !url.is_empty()	net::didl
+didl-keep-first	crates/synth-core/src/net/didl.rs	if !self.has_res || (playable && !self.entry.playable) {	if !self.has_res || playable {	net::didl
+didl-upgrade-to-mp3	crates/synth-core/src/net/didl.rs	if !self.has_res || (playable && !self.entry.playable) {	if !self.has_res {	net::didl
+didl-attr-exact	crates/synth-core/src/net/didl.rs	if key == name {	if key.ends_with(name) {	net::didl
+didl-nul-char	crates/synth-core/src/net/didl.rs	if n == 0 { None } else { char::from_u32(n) }	char::from_u32(n)	net::didl
+didl-cut-at-n	crates/synth-core/src/net/didl.rs	let mut end = valid.len().min(N);	let mut end = valid.len();	net::didl
+didl-frac-digits	crates/synth-core/src/net/didl.rs	for i in 0..3 {	for i in 0..2 {	net::didl
+didl-consumed	crates/synth-core/src/net/didl.rs	return Ok((i + 1, Some(entry)))	return Ok((i, Some(entry)))	net::didl
+didl-finish-depth	crates/synth-core/src/net/didl.rs	if self.state != State::Text || self.depth != 0 {	if self.state != State::Text {	net::didl
+didl-error-sticky	crates/synth-core/src/net/didl.rs	self.error = Some(e);	let _ = e;	net::didl

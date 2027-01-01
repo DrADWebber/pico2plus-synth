@@ -1,0 +1,17 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Sweep Bass"
+engine = "wavetable"
+"wt.osc1.table" = "pulse-sweep"
+"voice.mode" = "mono"
+"matrix.1.source" = "env3"
+"matrix.1.dest" = "wt.pos1"
+"matrix.1.amount" = 0.8
+"env3.attack" = 0.001
+"env3.decay" = 0.3
+"env3.sustain" = 0.0
+"filter.cutoff" = 900.0
+"filter.env_amount" = 2.0
+"env2.decay" = 0.25
+"env2.sustain" = 0.2
+"env1.release" = 0.1

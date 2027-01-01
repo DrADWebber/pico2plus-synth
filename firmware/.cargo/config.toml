@@ -1,0 +1,8 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[build]
+target = "thumbv8m.main-none-eabihf"
+
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+# `cargo run --release` makes a UF2 and copies it to the board if its RP2350 drive is mounted (see dev/flash.sh).
+runner = "../dev/flash.sh --elf"

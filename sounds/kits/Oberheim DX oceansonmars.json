@@ -1,0 +1,15 @@
+{
+  "name": "Oberheim DX oceansonmars",
+  "source": "",
+  "folder": "Oberheim DX oceansonmars",
+  "roles": {
+    "kick": "DX Kick 01.wav",
+    "kick2": "DX Kick 02.wav",
+    "snare": "DX Snare 01.wav",
+    "snare2": "DX Snare 02.wav",
+    "hat_c": "DX Hat Closed 01.wav",
+    "hat_o": "DX Hat Open.wav",
+    "tom_mid": "DX Tom 02.wav",
+    "tom_hi": "DX Tom 01.wav"
+  }
+}

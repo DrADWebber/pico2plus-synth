@@ -1,0 +1,17 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Warm Pad"
+engine = "sub"
+"osc2.level" = 0.9
+"osc2.fine" = -12.0
+"osc1.fine" = 12.0
+"filter.cutoff" = 1200.0
+"filter.resonance" = 0.15
+"env1.attack" = 0.8
+"env1.decay" = 1.0
+"env1.sustain" = 0.8
+"env1.release" = 1.5
+"matrix.1.source" = "lfo2"
+"matrix.1.dest" = "cutoff"
+"matrix.1.amount" = 0.05
+"lfo2.rate" = 0.3

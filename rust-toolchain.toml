@@ -1,0 +1,7 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[toolchain]
+channel = "stable"
+# llvm-tools: llvm-objdump, llvm-nm and llvm-objcopy for dev/check-overlays.sh and dev/check-board-ram.sh.
+components = ["rustfmt", "clippy", "llvm-tools"]
+targets = ["thumbv8m.main-none-eabihf"]

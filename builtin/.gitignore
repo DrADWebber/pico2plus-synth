@@ -1,0 +1,5 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Keeps this folder in the repository, empty. The sounds that go here are never committed: README.md, "Built-in sounds".
+*
+!.gitignore

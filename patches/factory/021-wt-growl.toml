@@ -1,0 +1,15 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Growl"
+engine = "wavetable"
+"wt.osc1.table" = "growl"
+"voice.mode" = "mono"
+"matrix.1.source" = "lfo1"
+"matrix.1.dest" = "wt.pos1"
+"matrix.1.amount" = 0.5
+"wt.osc1.pos" = 0.5
+"lfo1.rate" = 4.0
+"lfo1.shape" = "triangle"
+"filter.cutoff" = 3000.0
+"filter.drive" = 0.4
+"env1.release" = 0.15

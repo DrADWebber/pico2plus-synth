@@ -1,0 +1,13 @@
+{
+  "name": "CR-78 oceansonmars",
+  "source": "",
+  "folder": "CR-78 oceansonmars",
+  "roles": {
+    "kick": "CR78 Kick.wav",
+    "snare": "CR78 Snare.wav",
+    "snare2": "CR78 Snare 2.wav",
+    "hat_c": "CR78 Hat Closed.wav",
+    "hat_o": "CR78 Hat Open.wav",
+    "tom_hi": "CR78 Tom.wav"
+  }
+}

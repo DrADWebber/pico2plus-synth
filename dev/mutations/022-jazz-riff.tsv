@@ -1,0 +1,25 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 022: survivors of the jazz and riff tests. Every line must be killed by the new tests in
+# crates/synth-core/tests/kill_jazz_riff.rs. Run: dev/mutate.sh dev/mutations/022-jazz-riff.tsv 2>&1 | tail -22
+
+j-next-key-fourth	crates/synth-core/src/generative/jazz.rs	if rng.chance(60) { (key + 5) % 12 }	if rng.chance(60) { (key + 7) % 12 }	test:kill_jazz_riff
+j-next-key-third	crates/synth-core/src/generative/jazz.rs	} else { (key + 9) % 12 }	} else { (key + 3) % 12 }	test:kill_jazz_riff
+j-minor-two	crates/synth-core/src/generative/jazz.rs	let q = if minor { Quality::HalfDim } else { Quality::Min7 };	let q = if minor { Quality::Min7 } else { Quality::Min7 };	test:kill_jazz_riff
+j-blues-sharp-four	crates/synth-core/src/generative/jazz.rs	Chord::new(k + 6, Quality::Dim7)	Chord::new(k + 6, Quality::HalfDim)	test:kill_jazz_riff
+j-blues-four	crates/synth-core/src/generative/jazz.rs	let four = slot(Chord::new(k + 5, Quality::Dom7), Func::Other, k + 5);	let four = slot(Chord::new(k + 5, Quality::Min7), Func::Other, k + 5);	test:kill_jazz_riff
+j-lh-high	crates/synth-core/src/generative/jazz.rs	pub const LH_HIGH: u8 = 67;	pub const LH_HIGH: u8 = 69;	test:kill_jazz_riff
+j-lh-low	crates/synth-core/src/generative/jazz.rs	pub const LH_LOW: u8 = 48;	pub const LH_LOW: u8 = 46;	test:kill_jazz_riff
+j-bass-high	crates/synth-core/src/generative/jazz.rs	pub const BASS_HIGH: u8 = 48;	pub const BASS_HIGH: u8 = 50;	test:kill_jazz_riff
+j-bass-low	crates/synth-core/src/generative/jazz.rs	pub const BASS_LOW: u8 = 28;	pub const BASS_LOW: u8 = 26;	test:kill_jazz_riff
+j-approach-fifth	crates/synth-core/src/generative/jazz.rs	offs[..2].copy_from_slice(&[7, -5]);	offs[..2].copy_from_slice(&[5, -7]);	test:kill_jazz_riff
+j-turnaround-iii	crates/synth-core/src/generative/jazz.rs	c.push(slot(Chord::new(key + 4, Quality::Min7), Func::Other, key + 4), 1);	c.push(slot(Chord::new(key + 4, Quality::Maj7), Func::Other, key + 4), 1);	test:kill_jazz_riff
+j-max-move	crates/synth-core/src/generative/jazz.rs	pub const MAX_MOVE: u8 = 4;	pub const MAX_MOVE: u8 = 5;	test:kill_jazz_riff
+r-accent-root-rate	crates/synth-core/src/generative/riff.rs	let interval = if rng.chance(35) {	let interval = if rng.chance(60) {	test:kill_jazz_riff
+r-accent-count	crates/synth-core/src/generative/riff.rs	let want = 2 + rng.below(4) as usize;	let want = 2 + rng.below(3) as usize;	test:kill_jazz_riff
+r-first-on-one	crates/synth-core/src/generative/riff.rs	if rng.chance(60) {\n            steps[0]	if rng.chance(100) {\n            steps[0]	test:kill_jazz_riff
+r-sixteenths	crates/synth-core/src/generative/riff.rs	let sixteenths = rng.chance(50);	let sixteenths = rng.chance(0);	test:kill_jazz_riff
+r-vary-from	crates/synth-core/src/generative/riff.rs	pub const VARY_FROM: usize = 12;	pub const VARY_FROM: usize = 13;	test:kill_jazz_riff
+r-vary-accents	crates/synth-core/src/generative/riff.rs	*s = if rng.chance(35) {	*s = if rng.chance(0) {	test:kill_jazz_riff
+r-vary-seed	crates/synth-core/src/generative/riff.rs	            bar / VARY_EVERY,\n	            0,\n	test:kill_jazz_riff
+r-fifth-clamp	crates/synth-core/src/generative/riff.rs	[r, r.saturating_add(7).min(127), r.saturating_add(12).min(127)],	[r, r.saturating_add(7), r.saturating_add(12).min(127)],	test:kill_jazz_riff

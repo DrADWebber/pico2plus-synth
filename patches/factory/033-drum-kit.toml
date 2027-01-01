@@ -1,0 +1,11 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name = "Drum Kit"
+engine = "drum"
+"drum.kick.drive" = 0.3
+"drum.kick.tone" = 0.55
+"drum.snare.snap" = 0.6
+"drum.chat.level" = 0.6
+"drum.ohat.level" = 0.55
+"drum.chat.pan" = 0.15
+"drum.ohat.pan" = -0.15

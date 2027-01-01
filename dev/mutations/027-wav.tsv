@@ -1,0 +1,30 @@
+# Copyright (c) 2026 A D Webber
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Task 027: streaming WAV reader. Every line must be killed by the tests the task asks for.
+# Run: dev/mutate.sh dev/mutations/027-wav.tsv 2>&1 | tail -1
+
+wav-min-rate	crates/synth-core/src/kit/wav.rs	pub const MIN_RATE: u32 = 8_000;	pub const MIN_RATE: u32 = 8_001;	kit::wav
+wav-rate-range	crates/synth-core/src/kit/wav.rs	!(MIN_RATE..=MAX_RATE).contains(&rate)	!(MIN_RATE..MAX_RATE).contains(&rate)	kit::wav
+wav-half-power	crates/synth-core/src/kit/wav.rs	pub const HALF_POWER: i32 = 23_170;	pub const HALF_POWER: i32 = 23_171;	kit::wav
+wav-guid-tail	crates/synth-core/src/kit/wav.rs	0x38, 0x9B, 0x71];	0x38, 0x9B, 0x70];	kit::wav
+wav-ext-len	crates/synth-core/src/kit/wav.rs	if f.len() < 40 {	if f.len() < 39 {	kit::wav
+wav-ext-tag	crates/synth-core/src/kit/wav.rs	tag = le16(f, 24);	tag = 1;	kit::wav
+wav-pcm-bits	crates/synth-core/src/kit/wav.rs	(1, 8 | 16 | 24) => false,	(1, 8 | 16 | 24 | 32) => false,	kit::wav
+wav-channels	crates/synth-core/src/kit/wav.rs	!(1..=2).contains(&channels)	!(1..=3).contains(&channels)	kit::wav
+wav-wave-id	crates/synth-core/src/kit/wav.rs	if self.buf[..4] != *b"RIFF" || self.buf[8..12] != *b"WAVE" {	if self.buf[..4] != *b"RIFF" {	kit::wav
+wav-pad	crates/synth-core/src/kit/wav.rs	let pad = size & 1;	let pad = 0;	kit::wav
+wav-fmt-min	crates/synth-core/src/kit/wav.rs	if size < 16 {	if size < 14 {	kit::wav
+wav-fmt-keep	crates/synth-core/src/kit/wav.rs	(size as usize).min(40)	(size as usize).min(16)	kit::wav
+wav-no-fmt	crates/synth-core/src/kit/wav.rs	return Err(WavError::NoFmt);	return Err(WavError::NotWav);	kit::wav
+wav-streamed	crates/synth-core/src/kit/wav.rs	if size == u32::MAX {	if size == u32::MAX - 1 {	kit::wav
+wav-frames	crates/synth-core/src/kit/wav.rs	fmt.frames = size / frame as u32;	fmt.frames = size / 2;	kit::wav
+wav-out-full	crates/synth-core/src/kit/wav.rs	if w == out.len() {	if w == out.len() && self.have + 1 == self.need {	kit::wav
+wav-done-ignores	crates/synth-core/src/kit/wav.rs	State::Done => i = input.len(),	State::Done => break,	kit::wav
+wav-error-sticky	crates/synth-core/src/kit/wav.rs	self.error = Some(e);	self.error = None;	kit::wav
+wav-finish	crates/synth-core/src/kit/wav.rs	(None, State::Done) => Ok(()),	(None, State::Done | State::Data) => Ok(()),	kit::wav
+wav-8bit	crates/synth-core/src/kit/wav.rs	(i16::from(x) - 128) << 8	(i16::from(x) - 127) << 8	kit::wav
+wav-24bit	crates/synth-core/src/kit/wav.rs	(24, false, &[_, lo, hi, ..])	(24, false, &[lo, hi, ..])	kit::wav
+wav-float-scale	crates/synth-core/src/kit/wav.rs	* 32_767.0) as i16	* 32_768.0) as i16	kit::wav
+wav-right	crates/synth-core/src/kit/wav.rs	self.buf.get(bytes..)	self.buf.get(0..)	kit::wav
+wav-mix-shift	crates/synth-core/src/kit/wav.rs	* HALF_POWER) >> 15)	* HALF_POWER) >> 14)	kit::wav
+wav-mix-clamp	crates/synth-core/src/kit/wav.rs	.clamp(-32_768, 32_767) as i16	.clamp(-32_768, 65_535) as i16	kit::wav
